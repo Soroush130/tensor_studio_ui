@@ -1,0 +1,3612 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1015">
+  <meta name="description" content="تنسور استودیو؛ طراحی و توسعه نرم‌افزارهای اختصاصی، محصولات هوشمند و راهکارهای مبتنی بر هوش مصنوعی.">
+  <title>Tensor Studio | مهندسی نرم‌افزار و هوش مصنوعی</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       01. DESIGN SYSTEM
+    ========================================= */
+
+    :root {
+      --bg: #0b1015;
+      --bg-soft: #10171e;
+      --surface: #121b23;
+      --surface-light: #17232c;
+
+      --text: #f0f4f5;
+      --text-soft: #a2afb7;
+      --text-muted: #71818b;
+
+      --accent: #55d6c2;
+      --accent-dark: #2da996;
+      --accent-soft: rgba(85, 214, 194, .09);
+
+      --border: rgba(220, 240, 240, .10);
+      --border-strong: rgba(220, 240, 240, .17);
+
+      --container: 1160px;
+      --radius: 16px;
+      --radius-sm: 10px;
+
+      --font: "Vazirmatn", sans-serif;
+      --mono: "DM Mono", monospace;
+
+      --transition: 240ms ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #081310;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 112px 0;
+      position: relative;
+    }
+
+    .section-border {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-heading {
+      max-width: 660px;
+      margin-bottom: 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-family: var(--mono), var(--font);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 43px);
+      line-height: 1.5;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+    }
+
+    .section-description {
+      color: var(--text-soft);
+      font-size: 15px;
+      line-height: 2.1;
+      margin-top: 18px;
+      max-width: 560px;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    .mono {
+      font-family: var(--mono);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* =========================================
+       02. BUTTONS
+    ========================================= */
+
+    .btn {
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      color: #081512;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #7ce7d5;
+      border-color: #7ce7d5;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(85, 214, 194, .12);
+    }
+
+    .btn-outline {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .btn-arrow {
+      font-size: 18px;
+      line-height: 1;
+      transition: transform var(--transition);
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(-4px);
+    }
+
+    /* =========================================
+       03. NAVIGATION
+    ========================================= */
+
+    .navbar {
+      height: 82px;
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      z-index: 1000;
+      border-bottom: 1px solid transparent;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: rgba(11, 16, 21, .94);
+      backdrop-filter: blur(16px);
+      border-color: var(--border);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-symbol {
+      width: 39px;
+      height: 39px;
+    }
+
+    .brand-name {
+      font-family: var(--mono);
+      direction: ltr;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -.8px;
+    }
+
+    .brand-name span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      color: var(--text-soft);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-actions .btn {
+      min-height: 42px;
+      padding-inline: 17px;
+      font-size: 12px;
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      width: 18px;
+      height: 1.5px;
+      background: currentColor;
+      transition: var(--transition);
+    }
+
+    .menu-toggle.active span:first-child {
+      transform: translateY(3.25px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:last-child {
+      transform: translateY(-3.25px) rotate(-45deg);
+    }
+
+    /* =========================================
+       04. HERO
+    ========================================= */
+
+    .hero {
+      min-height: 760px;
+      padding: 170px 0 100px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(85, 214, 194, .07);
+      top: 50%;
+      left: -300px;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      border: 1px solid rgba(85, 214, 194, .045);
+      top: 50%;
+      left: -225px;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 5px;
+      color: var(--text-soft);
+      font-size: 11px;
+      margin-bottom: 27px;
+      background: rgba(255,255,255,.015);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(85, 214, 194, .10);
+    }
+
+    .hero h1 {
+      font-size: clamp(39px, 5vw, 62px);
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: -2.8px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .line {
+      display: block;
+    }
+
+    .hero h1 .outline-text {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--accent);
+    }
+
+    .hero-description {
+      color: var(--text-soft);
+      font-size: 15px;
+      line-height: 2.2;
+      max-width: 510px;
+      margin-bottom: 33px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hero-meta-item strong {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text);
+      direction: ltr;
+    }
+
+    .hero-meta-item span {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--border);
+    }
+
+    /* Architecture illustration */
+
+    .hero-visual {
+      position: relative;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .architecture {
+      position: relative;
+      width: 100%;
+      max-width: 490px;
+      min-height: 410px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background:
+        linear-gradient(rgba(85,214,194,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85,214,194,.035) 1px, transparent 1px);
+      background-size: 34px 34px;
+      overflow: hidden;
+    }
+
+    .architecture::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(85,214,194,.07), transparent 68%);
+      pointer-events: none;
+    }
+
+    .architecture-top {
+      height: 43px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11,16,21,.6);
+    }
+
+    .architecture-top span {
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 1px;
+      direction: ltr;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .window-dots i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #42515a;
+    }
+
+    .window-dots i:first-child {
+      background: var(--accent);
+    }
+
+    .architecture-content {
+      position: relative;
+      height: 365px;
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .architecture-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .arch-core {
+      width: 112px;
+      height: 112px;
+      border: 1px solid rgba(85,214,194,.45);
+      background: rgba(13,31,32,.9);
+      border-radius: 18px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 0 50px rgba(85,214,194,.09);
+    }
+
+    .arch-core svg {
+      width: 39px;
+      height: 39px;
+    }
+
+    .arch-core strong {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .arch-node {
+      position: absolute;
+      z-index: 3;
+      min-width: 100px;
+      padding: 10px 12px;
+      background: #111c23;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,.2);
+    }
+
+    .arch-node span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--accent);
+      direction: ltr;
+    }
+
+    .arch-node small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 9px;
+      margin-top: 3px;
+    }
+
+    .node-one {
+      top: 38px;
+      right: 30px;
+    }
+
+    .node-two {
+      top: 38px;
+      left: 30px;
+    }
+
+    .node-three {
+      bottom: 35px;
+      right: 30px;
+    }
+
+    .node-four {
+      bottom: 35px;
+      left: 30px;
+    }
+
+    .arch-caption {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 9px;
+      direction: ltr;
+    }
+
+    .floating-tag {
+      position: absolute;
+      background: #17232a;
+      border: 1px solid var(--border);
+      padding: 9px 13px;
+      border-radius: 7px;
+      font-size: 10px;
+      color: var(--text-soft);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+
+    .floating-tag b {
+      color: var(--accent);
+      font-family: var(--mono);
+      margin-left: 5px;
+      direction: ltr;
+    }
+
+    .tag-top {
+      top: 35px;
+      left: -20px;
+    }
+
+    .tag-bottom {
+      bottom: 35px;
+      right: -20px;
+    }
+
+    /* =========================================
+       05. TRUST STRIP
+    ========================================= */
+
+    .trust-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,.012);
+    }
+
+    .trust-inner {
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .trust-label {
+      color: var(--text-muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .trust-items {
+      display: flex;
+      align-items: center;
+      gap: clamp(22px, 4vw, 55px);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .trust-item {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #87959d;
+      direction: ltr;
+      letter-spacing: -.4px;
+      transition: color var(--transition);
+    }
+
+    .trust-item:hover {
+      color: var(--accent);
+    }
+
+    /* =========================================
+       06. ABOUT
+    ========================================= */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 100px;
+      align-items: start;
+    }
+
+    .about-aside {
+      position: sticky;
+      top: 120px;
+    }
+
+    .about-mark {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(85,214,194,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85,214,194,.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .about-mark::before,
+    .about-mark::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(85,214,194,.12);
+      border-radius: 50%;
+    }
+
+    .about-mark::before {
+      width: 72%;
+      height: 72%;
+    }
+
+    .about-mark::after {
+      width: 48%;
+      height: 48%;
+    }
+
+    .about-mark svg {
+      width: 105px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-index {
+      position: absolute;
+      bottom: 17px;
+      left: 18px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      direction: ltr;
+    }
+
+    .about-content .section-title {
+      margin-bottom: 22px;
+    }
+
+    .about-content p {
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 2.3;
+      margin-bottom: 17px;
+    }
+
+    .about-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 35px;
+    }
+
+    .about-point {
+      border-top: 1px solid var(--border);
+      padding-top: 15px;
+    }
+
+    .about-point strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .about-point span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 1.9;
+    }
+
+    /* =========================================
+       07. SERVICES
+    ========================================= */
+
+    .services-section {
+      background: var(--bg-soft);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .service-card {
+      min-height: 310px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.012);
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+
+    .service-card:hover {
+      border-color: rgba(85,214,194,.38);
+      background: rgba(85,214,194,.025);
+      transform: translateY(-4px);
+    }
+
+    .service-card.featured {
+      background: rgba(85,214,194,.045);
+      border-color: rgba(85,214,194,.25);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 42px;
+    }
+
+    .service-number {
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      direction: ltr;
+    }
+
+    .service-icon {
+      width: 43px;
+      height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      color: var(--accent);
+    }
+
+    .service-icon svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .service-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--text-soft);
+      font-size: 12px;
+      line-height: 2.2;
+      max-width: 330px;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 11px;
+      margin-top: 22px;
+      opacity: .85;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-link {
+      gap: 13px;
+      opacity: 1;
+    }
+
+    .service-link span {
+      font-size: 16px;
+    }
+
+    /* =========================================
+       08. PROCESS
+    ========================================= */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .process-item {
+      padding: 30px 24px 35px;
+      position: relative;
+      border-left: 1px solid var(--border);
+    }
+
+    .process-item:last-child {
+      border-left: 0;
+    }
+
+    .process-number {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 12px;
+      direction: ltr;
+      display: block;
+      margin-bottom: 36px;
+    }
+
+    .process-item h3 {
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .process-item p {
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 2.1;
+    }
+
+    .process-line {
+      position: absolute;
+      top: 36px;
+      left: 22px;
+      right: 60px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* =========================================
+       09. TECHNOLOGY
+    ========================================= */
+
+    .tech-section {
+      background: var(--bg-soft);
+    }
+
+    .tech-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .tech-intro {
+      max-width: 390px;
+    }
+
+    .tech-intro .section-title {
+      margin-bottom: 18px;
+    }
+
+    .tech-intro p {
+      color: var(--text-soft);
+      font-size: 13px;
+      line-height: 2.2;
+    }
+
+    .tech-groups {
+      display: grid;
+      gap: 27px;
+    }
+
+    .tech-group {
+      display: grid;
+      grid-template-columns: 125px 1fr;
+      gap: 20px;
+      padding-bottom: 23px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tech-group:last-child {
+      border-bottom: 0;
+    }
+
+    .tech-group-title {
+      color: var(--text-muted);
+      font-size: 11px;
+      padding-top: 8px;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .tech-item {
+      padding: 9px 13px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: #c5d0d4;
+      font-family: var(--mono);
+      font-size: 11px;
+      direction: ltr;
+      transition: var(--transition);
+    }
+
+    .tech-item:hover {
+      color: var(--accent);
+      border-color: rgba(85,214,194,.35);
+      background: var(--accent-soft);
+    }
+
+    /* =========================================
+       10. PROJECTS
+    ========================================= */
+
+    .projects-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 25px;
+      margin-bottom: 45px;
+    }
+
+    .projects-header .section-heading {
+      margin-bottom: 0;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: rgba(85,214,194,.35);
+      transform: translateY(-3px);
+    }
+
+    .project-preview {
+      height: 270px;
+      position: relative;
+      overflow: hidden;
+      background: #111c23;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-preview.dark-preview {
+      background:
+        linear-gradient(rgba(85,214,194,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85,214,194,.04) 1px, transparent 1px),
+        #10191f;
+      background-size: 25px 25px;
+    }
+
+    .dashboard-mockup {
+      width: 82%;
+      height: 76%;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 8px;
+      background: #121e26;
+      padding: 13px;
+      transform: perspective(900px) rotateY(-7deg) rotateX(3deg);
+      box-shadow: 0 25px 55px rgba(0,0,0,.35);
+    }
+
+    .mockup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mockup-logo {
+      width: 48px;
+      height: 7px;
+      border-radius: 5px;
+      background: var(--accent);
+    }
+
+    .mockup-avatar {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #30434a;
+    }
+
+    .mockup-body {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 9px;
+      height: calc(100% - 28px);
+      padding-top: 12px;
+    }
+
+    .mockup-sidebar {
+      background: rgba(255,255,255,.035);
+      border-radius: 4px;
+    }
+
+    .mockup-content {
+      display: grid;
+      grid-template-rows: 1fr 1.3fr;
+      gap: 9px;
+    }
+
+    .mockup-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mockup-stats span,
+    .mockup-chart {
+      border: 1px solid rgba(255,255,255,.07);
+      background: rgba(85,214,194,.04);
+      border-radius: 4px;
+    }
+
+    .mockup-chart {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mockup-chart svg {
+      position: absolute;
+      inset: 10px;
+      width: calc(100% - 20px);
+      height: calc(100% - 20px);
+    }
+
+    .ai-preview {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(85,214,194,.12), transparent 42%),
+        #10191f;
+    }
+
+    .ai-orbit {
+      width: 170px;
+      height: 170px;
+      border: 1px solid rgba(85,214,194,.35);
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: orbit 18s linear infinite;
+    }
+
+    .ai-orbit::before,
+    .ai-orbit::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(85,214,194,.18);
+      border-radius: 50%;
+    }
+
+    .ai-orbit::before {
+      inset: 18px -18px;
+      transform: rotate(45deg);
+    }
+
+    .ai-orbit::after {
+      inset: -18px 18px;
+      transform: rotate(-45deg);
+    }
+
+    .ai-core {
+      width: 65px;
+      height: 65px;
+      border-radius: 17px;
+      background: rgba(85,214,194,.12);
+      border: 1px solid rgba(85,214,194,.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 17px;
+      direction: ltr;
+      animation: counterOrbit 18s linear infinite;
+    }
+
+    .project-content {
+      padding: 24px;
+    }
+
+    .project-type {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 1px;
+      direction: ltr;
+      margin-bottom: 11px;
+      display: block;
+    }
+
+    .project-content h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .project-content p {
+      font-size: 12px;
+      color: var(--text-soft);
+      line-height: 2.1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 20px;
+    }
+
+    .project-tags span {
+      font-family: var(--mono);
+      font-size: 9px;
+      direction: ltr;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    /* =========================================
+       11. CTA
+    ========================================= */
+
+    .cta-section {
+      padding: 85px 0;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+    }
+
+    .cta-content {
+      max-width: 660px;
+    }
+
+    .cta-content h2 {
+      font-size: clamp(26px, 4vw, 39px);
+      line-height: 1.6;
+      margin-bottom: 12px;
+      letter-spacing: -1px;
+    }
+
+    .cta-content p {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .cta-actions {
+      flex-shrink: 0;
+    }
+
+    /* =========================================
+       12. FAQ
+    ========================================= */
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 90px;
+      align-items: start;
+    }
+
+    .faq-intro {
+      position: sticky;
+      top: 120px;
+    }
+
+    .faq-intro p {
+      color: var(--text-soft);
+      font-size: 13px;
+      margin-top: 18px;
+      line-height: 2.2;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+      width: 100%;
+      min-height: 76px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 15px 0;
+    }
+
+    .faq-icon {
+      width: 27px;
+      height: 27px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 17px;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: var(--accent-soft);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 350ms ease;
+    }
+
+    .faq-answer p {
+      color: var(--text-soft);
+      font-size: 12px;
+      line-height: 2.3;
+      padding: 0 0 23px;
+      max-width: 650px;
+    }
+
+    /* =========================================
+       13. CONTACT
+    ========================================= */
+
+    .contact-section {
+      background: var(--bg-soft);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 80px;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .contact-info > p {
+      color: var(--text-soft);
+      font-size: 13px;
+      line-height: 2.2;
+      margin-bottom: 40px;
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 23px;
+    }
+
+    .contact-method-icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .contact-method-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-method div:last-child {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-method small {
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+
+    .contact-method strong {
+      font-size: 12px;
+      font-weight: 500;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .contact-form {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.015);
+      border-radius: 10px;
+      padding: 32px;
+    }
+
+    .form-heading {
+      margin-bottom: 27px;
+    }
+
+    .form-heading h3 {
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+
+    .form-heading p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 11px;
+      color: #c4d0d5;
+    }
+
+    .form-control {
+      width: 100%;
+      height: 47px;
+      background: #0d151b;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      outline: none;
+      color: var(--text);
+      padding: 0 13px;
+      font-size: 12px;
+      transition: border-color var(--transition);
+    }
+
+    .form-control::placeholder {
+      color: #52616a;
+    }
+
+    .form-control:focus {
+      border-color: rgba(85,214,194,.65);
+    }
+
+    textarea.form-control {
+      height: 125px;
+      resize: vertical;
+      padding: 12px 13px;
+      line-height: 2;
+    }
+
+    select.form-control {
+      appearance: none;
+      cursor: pointer;
+    }
+
+    select.form-control option {
+      background: #111b22;
+      color: var(--text);
+    }
+
+    .form-submit {
+      width: 100%;
+      border: 0;
+    }
+
+    .form-message {
+      display: none;
+      font-size: 11px;
+      margin-top: 15px;
+      padding: 11px 13px;
+      border-radius: 6px;
+      line-height: 1.9;
+    }
+
+    .form-message.success {
+      display: block;
+      color: var(--accent);
+      background: rgba(85,214,194,.08);
+      border: 1px solid rgba(85,214,194,.2);
+    }
+
+    .form-message.error {
+      display: block;
+      color: #ff9e9e;
+      background: rgba(255,100,100,.07);
+      border: 1px solid rgba(255,100,100,.2);
+    }
+
+    /* =========================================
+       14. FOOTER
+    ========================================= */
+
+    .footer {
+      padding: 65px 0 25px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr .7fr .7fr;
+      gap: 70px;
+      padding-bottom: 55px;
+    }
+
+    .footer-about {
+      max-width: 360px;
+    }
+
+    .footer-about p {
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 2.2;
+      margin-top: 20px;
+    }
+
+    .footer-column h4 {
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      font-size: 11px;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 23px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+
+    .footer-bottom .mono {
+      color: var(--accent);
+      font-size: 10px;
+    }
+
+    /* =========================================
+       15. BACK TO TOP
+    ========================================= */
+
+    .back-to-top {
+      width: 43px;
+      height: 43px;
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-light);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      color: var(--accent);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: var(--transition);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       16. REVEAL ANIMATIONS
+    ========================================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 100ms;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 200ms;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 300ms;
+    }
+
+    @keyframes orbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes counterOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    /* =========================================
+       17. RESPONSIVE
+    ========================================= */
+
+    @media (max-width: 1050px) {
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .about-grid {
+        gap: 55px;
+      }
+
+      .tech-layout {
+        gap: 45px;
+      }
+
+      .contact-grid {
+        gap: 45px;
+      }
+
+      .nav-links {
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .section {
+        padding: 85px 0;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 82px;
+        right: 0;
+        left: 0;
+        background: rgba(11,16,21,.98);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 24px 22px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: var(--transition);
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .nav-links li {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links li:last-child {
+        border-bottom: 0;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 14px 0;
+        font-size: 13px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-actions > .btn {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 145px 0 75px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        max-width: 700px;
+      }
+
+      .hero-visual {
+        min-height: 420px;
+        max-width: 560px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .about-grid {
+        grid-template-columns: .7fr 1.3fr;
+        gap: 35px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-item:nth-child(2) {
+        border-left: 0;
+      }
+
+      .process-item:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .tech-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .tech-intro {
+        max-width: 600px;
+      }
+
+      .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .faq-intro {
+        position: static;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .contact-info {
+        max-width: 600px;
+      }
+
+      .footer-top {
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(100% - 34px, var(--container));
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 36px;
+      }
+
+      .section-title {
+        font-size: 29px;
+      }
+
+      .navbar {
+        height: 72px;
+      }
+
+      .nav-links {
+        top: 72px;
+      }
+
+      .brand-symbol {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand-name {
+        font-size: 15px;
+      }
+
+      .hero {
+        padding-top: 125px;
+      }
+
+      .hero h1 {
+        font-size: clamp(36px, 10vw, 48px);
+        letter-spacing: -1.8px;
+      }
+
+      .hero-description {
+        font-size: 13px;
+      }
+
+      .hero-meta {
+        gap: 15px;
+      }
+
+      .hero-meta-item strong {
+        font-size: 16px;
+      }
+
+      .hero-meta-item span {
+        font-size: 9px;
+      }
+
+      .hero-visual {
+        min-height: 355px;
+      }
+
+      .architecture {
+        min-height: 340px;
+      }
+
+      .architecture-content {
+        height: 297px;
+        padding: 10px;
+      }
+
+      .arch-core {
+        width: 85px;
+        height: 85px;
+      }
+
+      .arch-core svg {
+        width: 30px;
+      }
+
+      .arch-node {
+        min-width: 78px;
+        padding: 7px 8px;
+      }
+
+      .arch-node span {
+        font-size: 8px;
+      }
+
+      .arch-node small {
+        font-size: 8px;
+      }
+
+      .node-one,
+      .node-two {
+        top: 28px;
+      }
+
+      .node-three,
+      .node-four {
+        bottom: 25px;
+      }
+
+      .node-one,
+      .node-three {
+        right: 12px;
+      }
+
+      .node-two,
+      .node-four {
+        left: 12px;
+      }
+
+      .tag-top {
+        top: 5px;
+        left: 0;
+      }
+
+      .tag-bottom {
+        bottom: 5px;
+        right: 0;
+      }
+
+      .trust-inner {
+        padding: 25px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .trust-items {
+        justify-content: flex-start;
+        gap: 18px 25px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-aside {
+        position: static;
+      }
+
+      .about-mark {
+        max-width: 230px;
+        margin: 0 auto 15px;
+      }
+
+      .about-mark svg {
+        width: 75px;
+      }
+
+      .about-points {
+        gap: 13px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: 260px;
+      }
+
+      .service-top {
+        margin-bottom: 28px;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-item {
+        border-left: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 25px 5px;
+      }
+
+      .process-item:last-child {
+        border-bottom: 0;
+      }
+
+      .process-number {
+        margin-bottom: 20px;
+      }
+
+      .process-line {
+        display: none;
+      }
+
+      .tech-group {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .projects-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-preview {
+        height: 230px;
+      }
+
+      .cta-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .cta-actions {
+        width: 100%;
+      }
+
+      .cta-actions .btn {
+        width: 100%;
+      }
+
+      .faq-question {
+        font-size: 12px;
+      }
+
+      .contact-form {
+        padding: 22px 17px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .form-group.full {
+        grid-column: auto;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 38px 20px;
+      }
+
+      .footer-about {
+        grid-column: 1 / -1;
+      }
+
+      .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .back-to-top {
+        bottom: 15px;
+        left: 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================
+       NAVIGATION
+  ========================================== -->
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+
+      <a href="#home" class="brand" aria-label="Tensor Studio">
+        <svg class="brand-symbol" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 11H41" stroke="#55D6C2" stroke-width="3" stroke-linecap="round"/>
+          <path d="M24 11V40" stroke="#55D6C2" stroke-width="3" stroke-linecap="round"/>
+          <path d="M12 19L24 11L36 19" stroke="#55D6C2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+          <circle cx="7" cy="11" r="3" fill="#55D6C2"/>
+          <circle cx="41" cy="11" r="3" fill="#55D6C2"/>
+          <circle cx="24" cy="40" r="3" fill="#55D6C2"/>
+          <circle cx="24" cy="11" r="3.5" fill="#0B1015" stroke="#55D6C2" stroke-width="2"/>
+        </svg>
+
+        <span class="brand-name">TENSOR<span>.</span>STUDIO</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">خانه</a></li>
+        <li><a href="#about">درباره ما</a></li>
+        <li><a href="#services">خدمات</a></li>
+        <li><a href="#process">فرآیند همکاری</a></li>
+        <li><a href="#projects">پروژه‌ها</a></li>
+        <li><a href="#contact">ارتباط با ما</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary">
+          شروع همکاری
+          <span class="btn-arrow">←</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div class="hero-content reveal">
+
+          <div class="hero-label">
+            <span class="status-dot"></span>
+            مهندسی نرم‌افزار در کنار هوش مصنوعی
+          </div>
+
+          <h1>
+            <span class="line">ایده‌های بزرگ،</span>
+            <span class="line">با مهندسی <span class="accent">هوشمند.</span></span>
+            <span class="line outline-text">فراتر از کدنویسی.</span>
+          </h1>
+
+          <p class="hero-description">
+            ما در Tensor Studio ایده‌ها را به محصولات دیجیتال قابل اتکا تبدیل می‌کنیم؛
+            از طراحی معماری نرم‌افزار و توسعه پلتفرم‌های اختصاصی
+            تا ساخت راهکارهای هوشمند مبتنی بر هوش مصنوعی.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              پروژه‌ات را شروع کنیم
+              <span class="btn-arrow">←</span>
+            </a>
+
+            <a href="#services" class="btn btn-outline">
+              آشنایی با خدمات
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <strong>01 — 04</strong>
+              <span>از ایده تا محصول</span>
+            </div>
+
+            <div class="hero-meta-divider"></div>
+
+            <div class="hero-meta-item">
+              <strong>AI + SW</strong>
+              <span>مهندسی و هوش مصنوعی</span>
+            </div>
+
+            <div class="hero-meta-divider"></div>
+
+            <div class="hero-meta-item">
+              <strong>BUILD / SCALE</strong>
+              <span>ساخت و توسعه</span>
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="hero-visual reveal reveal-delay-2">
+
+          <div class="floating-tag tag-top">
+            <b>01</b>
+            SYSTEM DESIGN
+          </div>
+
+          <div class="architecture">
+
+            <div class="architecture-top">
+              <span>ENGINEERING / OVERVIEW</span>
+              <div class="window-dots">
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div class="architecture-content">
+
+              <canvas class="architecture-canvas" id="networkCanvas"></canvas>
+
+              <div class="arch-node node-one">
+                <span>BACKEND</span>
+                <small>زیرساخت و منطق</small>
+              </div>
+
+              <div class="arch-node node-two">
+                <span>AI ENGINE</span>
+                <small>هوش و تحلیل</small>
+              </div>
+
+              <div class="arch-node node-three">
+                <span>FRONTEND</span>
+                <small>تجربه کاربری</small>
+              </div>
+
+              <div class="arch-node node-four">
+                <span>DATA LAYER</span>
+                <small>داده و پردازش</small>
+              </div>
+
+              <div class="arch-core">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M7 12H41" stroke="#55D6C2" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M24 12V39" stroke="#55D6C2" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="7" cy="12" r="3" fill="#55D6C2"/>
+                  <circle cx="41" cy="12" r="3" fill="#55D6C2"/>
+                  <circle cx="24" cy="39" r="3" fill="#55D6C2"/>
+                </svg>
+                <strong>TENSOR</strong>
+              </div>
+
+              <div class="arch-caption">MODULAR ARCHITECTURE / V1.0</div>
+
+            </div>
+          </div>
+
+          <div class="floating-tag tag-bottom">
+            <b>∞</b>
+            SCALABLE SYSTEMS
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         TECHNOLOGY STRIP
+    ========================================== -->
+
+    <section class="trust-strip">
+      <div class="container trust-inner">
+
+        <span class="trust-label">ابزارهایی برای ساخت بهتر</span>
+
+        <div class="trust-items">
+          <span class="trust-item">PYTHON</span>
+          <span class="trust-item">DJANGO</span>
+          <span class="trust-item">REACT</span>
+          <span class="trust-item">POSTGRESQL</span>
+          <span class="trust-item">DOCKER</span>
+          <span class="trust-item">AI / ML</span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         ABOUT
+    ========================================== -->
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+
+        <div class="about-aside reveal">
+          <div class="about-mark">
+
+            <svg viewBox="0 0 100 100" fill="none">
+              <path d="M15 24H85" stroke="#55D6C2" stroke-width="4" stroke-linecap="round"/>
+              <path d="M50 24V82" stroke="#55D6C2" stroke-width="4" stroke-linecap="round"/>
+              <path d="M25 39L50 24L75 39" stroke="#55D6C2" stroke-width="2" opacity=".5"/>
+              <circle cx="15" cy="24" r="5" fill="#55D6C2"/>
+              <circle cx="85" cy="24" r="5" fill="#55D6C2"/>
+              <circle cx="50" cy="82" r="5" fill="#55D6C2"/>
+              <circle cx="50" cy="24" r="6" fill="#0B1015" stroke="#55D6C2" stroke-width="2"/>
+            </svg>
+
+            <span class="about-index">TENSOR / 001</span>
+          </div>
+        </div>
+
+        <div class="about-content reveal reveal-delay-1">
+
+          <span class="eyebrow">ABOUT TENSOR STUDIO</span>
+
+          <h2 class="section-title">
+            فناوری زمانی ارزشمند است که
+            <span class="accent">مسئله‌ای واقعی</span>
+            را حل کند.
+          </h2>
+
+          <p>
+            Tensor Studio یک مجموعه مهندسی نرم‌افزار و هوش مصنوعی است
+            که با تمرکز بر طراحی اصولی، توسعه مقیاس‌پذیر و حل مسئله،
+            به کسب‌وکارها کمک می‌کند محصولات دیجیتال بهتری بسازند.
+          </p>
+
+          <p>
+            رویکرد ما صرفاً نوشتن کد نیست. پیش از شروع توسعه،
+            مسئله را بررسی می‌کنیم، معماری مناسب را طراحی می‌کنیم
+            و سپس راهکاری می‌سازیم که در دنیای واقعی قابل استفاده،
+            نگهداری و توسعه باشد.
+          </p>
+
+          <div class="about-points">
+
+            <div class="about-point">
+              <strong>مهندسی پیش از اجرا</strong>
+              <span>تصمیم‌گیری فنی بر اساس نیاز واقعی محصول</span>
+            </div>
+
+            <div class="about-point">
+              <strong>توسعه‌پذیری بلندمدت</strong>
+              <span>ساخت زیرساختی که همراه کسب‌وکار رشد کند</span>
+            </div>
+
+            <div class="about-point">
+              <strong>تمرکز بر کیفیت</strong>
+              <span>توجه به امنیت، عملکرد و نگهداری</span>
+            </div>
+
+            <div class="about-point">
+              <strong>نگاه محصول‌محور</strong>
+              <span>تبدیل ایده به تجربه‌ای کاربردی و قابل اعتماد</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         SERVICES
+    ========================================== -->
+
+    <section class="section services-section section-border" id="services">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">WHAT WE DO</span>
+          <h2 class="section-title">
+            از زیرساخت تا <span class="accent">هوشمندی.</span>
+          </h2>
+          <p class="section-description">
+            خدمات ما در کنار یکدیگر قرار می‌گیرند تا محصولی
+            یکپارچه، قابل اعتماد و متناسب با نیاز کسب‌وکار شما ساخته شود.
+          </p>
+        </div>
+
+
+        <div class="services-grid">
+
+          <!-- Service 01 -->
+          <article class="service-card featured reveal">
+
+            <div class="service-top">
+              <span class="service-number">SERVICE / 01</span>
+
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <path d="M8 8H16M8 12H16M8 16H13"/>
+                  <path d="M7 3V1M17 3V1M7 23V21M17 23V21"/>
+                </svg>
+              </div>
+            </div>
+
+            <h3>توسعه نرم‌افزار اختصاصی</h3>
+
+            <p>
+              طراحی و توسعه وب‌اپلیکیشن‌ها، پنل‌های مدیریتی،
+              سامانه‌های سازمانی و پلتفرم‌های اختصاصی
+              بر اساس نیازهای واقعی کسب‌وکار.
+            </p>
+
+            <a href="#contact" class="service-link">
+              بررسی پروژه
+              <span>←</span>
+            </a>
+
+          </article>
+
+
+          <!-- Service 02 -->
+          <article class="service-card reveal reveal-delay-1">
+
+            <div class="service-top">
+              <span class="service-number">SERVICE / 02</span>
+
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2V5M12 19V22M4.93 4.93L7.05 7.05M16.95 16.95L19.07 19.07"/>
+                  <path d="M2 12H5M19 12H22M4.93 19.07L7.05 16.95M16.95 7.05L19.07 4.93"/>
+                  <circle cx="12" cy="12" r="5"/>
+                  <circle cx="12" cy="12" r="2"/>
+                </svg>
+              </div>
+            </div>
+
+            <h3>هوش مصنوعی و یادگیری ماشین</h3>
+
+            <p>
+              توسعه سیستم‌های هوشمند، پردازش داده،
+              مدل‌های پیش‌بینی، اتوماسیون فرآیندها
+              و یکپارچه‌سازی قابلیت‌های AI در محصولات.
+            </p>
+
+            <a href="#contact" class="service-link">
+              بررسی پروژه
+              <span>←</span>
+            </a>
+
+          </article>
+
+
+          <!-- Service 03 -->
+          <article class="service-card reveal reveal-delay-2">
+
+            <div class="service-top">
+              <span class="service-number">SERVICE / 03</span>
+
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 5H20V16H4Z"/>
+                  <path d="M8 20H16M12 16V20"/>
+                  <path d="M8 9L10 11L8 13M13 13H16"/>
+                </svg>
+              </div>
+            </div>
+
+            <h3>طراحی API و زیرساخت Backend</h3>
+
+            <p>
+              طراحی معماری Backend، توسعه REST API،
+              مدیریت پایگاه داده، سیستم‌های احراز هویت
+              و زیرساخت‌های قابل توسعه.
+            </p>
+
+            <a href="#contact" class="service-link">
+              بررسی پروژه
+              <span>←</span>
+            </a>
+
+          </article>
+
+
+          <!-- Service 04 -->
+          <article class="service-card reveal">
+
+            <div class="service-top">
+              <span class="service-number">SERVICE / 04</span>
+
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                  <rect x="6" y="2" width="12" height="20" rx="2"/>
+                  <path d="M10 18H14"/>
+                  <path d="M9 6H15M9 10H15M9 14H12"/>
+                </svg>
+              </div>
+            </div>
+
+            <h3>توسعه اپلیکیشن و رابط کاربری</h3>
+
+            <p>
+              طراحی و پیاده‌سازی رابط‌های کاربری مدرن،
+              داشبوردهای تعاملی و تجربه‌های دیجیتال
+              سازگار با دستگاه‌های مختلف.
+            </p>
+
+            <a href="#contact" class="service-link">
+              بررسی پروژه
+              <span>←</span>
+            </a>
+
+          </article>
+
+
+          <!-- Service 05 -->
+          <article class="service-card reveal reveal-delay-1">
+
+            <div class="service-top">
+              <span class="service-number">SERVICE / 05</span>
+
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 7L12 3L20 7V17L12 21L4 17V7Z"/>
+                  <path d="M4 7L12 11L20 7M12 11V21"/>
+                  <path d="M8 5L16 9"/>
+                </svg>
+              </div>
+            </div>
+
+            <h3>DevOps و زیرساخت ابری</h3>
+
+            <p>
+              کانتینرسازی، استقرار خودکار، مدیریت سرورها،
+              مانیتورینگ و بهینه‌سازی زیرساخت
+              برای پایداری و عملکرد بهتر محصولات.
+            </p>
+
+            <a href="#contact" class="service-link">
+              بررسی پروژه
+              <span>←</span>
+            </a>
+
+          </article>
+
+
+          <!-- Service 06 -->
+          <article class="service-card reveal reveal-delay-2">
+
+            <div class="service-top">
+              <span class="service-number">SERVICE / 06</span>
+
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 12H8L11 5L15 19L18 12H21"/>
+                  <path d="M3 4H21M3 20H21"/>
+                </svg>
+              </div>
+            </div>
+
+            <h3>مشاوره فنی و معماری سیستم</h3>
+
+            <p>
+              تحلیل نیازمندی‌ها، انتخاب تکنولوژی،
+              طراحی معماری نرم‌افزار و بررسی فنی
+              برای تصمیم‌گیری بهتر در مسیر توسعه محصول.
+            </p>
+
+            <a href="#contact" class="service-link">
+              بررسی پروژه
+              <span>←</span>
+            </a>
+
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         PROCESS
+    ========================================== -->
+
+    <section class="section section-border" id="process">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">HOW WE WORK</span>
+          <h2 class="section-title">
+            یک مسیر شفاف، از <span class="accent">ایده تا اجرا.</span>
+          </h2>
+          <p class="section-description">
+            برای رسیدن به یک محصول موفق، هر مرحله باید هدف مشخصی داشته باشد.
+            فرآیند همکاری ما بر اساس چهار گام اصلی شکل گرفته است.
+          </p>
+        </div>
+
+
+        <div class="process-grid">
+
+          <div class="process-item reveal">
+            <span class="process-number">STEP / 01</span>
+            <div class="process-line"></div>
+            <h3>شناخت و تحلیل</h3>
+            <p>
+              بررسی ایده، شناخت نیازها، تعریف مسئله
+              و مشخص‌کردن محدوده پروژه.
+            </p>
+          </div>
+
+          <div class="process-item reveal reveal-delay-1">
+            <span class="process-number">STEP / 02</span>
+            <div class="process-line"></div>
+            <h3>طراحی راهکار</h3>
+            <p>
+              انتخاب تکنولوژی، طراحی معماری
+              و تدوین نقشه راه توسعه.
+            </p>
+          </div>
+
+          <div class="process-item reveal reveal-delay-2">
+            <span class="process-number">STEP / 03</span>
+            <div class="process-line"></div>
+            <h3>توسعه و ارزیابی</h3>
+            <p>
+              پیاده‌سازی مرحله‌ای، تست قابلیت‌ها
+              و بررسی کیفیت محصول.
+            </p>
+          </div>
+
+          <div class="process-item reveal reveal-delay-3">
+            <span class="process-number">STEP / 04</span>
+            <div class="process-line"></div>
+            <h3>استقرار و پشتیبانی</h3>
+            <p>
+              انتشار محصول، پایش عملکرد
+              و آماده‌سازی برای توسعه آینده.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         TECHNOLOGY
+    ========================================== -->
+
+    <section class="section tech-section section-border" id="technology">
+      <div class="container tech-layout">
+
+        <div class="tech-intro reveal">
+          <span class="eyebrow">OUR TECHNOLOGY STACK</span>
+
+          <h2 class="section-title">
+            ابزار مناسب،
+            برای <span class="accent">مسئله مناسب.</span>
+          </h2>
+
+          <p>
+            انتخاب تکنولوژی در Tensor Studio بر اساس نیاز پروژه،
+            مقیاس مورد انتظار، هزینه نگهداری و کیفیت نهایی انجام می‌شود؛
+            نه صرفاً بر اساس ترندهای روز.
+          </p>
+        </div>
+
+
+        <div class="tech-groups reveal reveal-delay-1">
+
+          <div class="tech-group">
+            <div class="tech-group-title">Backend</div>
+            <div class="tech-list">
+              <span class="tech-item">Python</span>
+              <span class="tech-item">Django</span>
+              <span class="tech-item">DRF</span>
+              <span class="tech-item">FastAPI</span>
+              <span class="tech-item">Node.js</span>
+            </div>
+          </div>
+
+          <div class="tech-group">
+            <div class="tech-group-title">Frontend</div>
+            <div class="tech-list">
+              <span class="tech-item">React</span>
+              <span class="tech-item">JavaScript</span>
+              <span class="tech-item">TypeScript</span>
+              <span class="tech-item">HTML / CSS</span>
+            </div>
+          </div>
+
+          <div class="tech-group">
+            <div class="tech-group-title">AI & Data</div>
+            <div class="tech-list">
+              <span class="tech-item">PyTorch</span>
+              <span class="tech-item">TensorFlow</span>
+              <span class="tech-item">LLMs</span>
+              <span class="tech-item">Computer Vision</span>
+              <span class="tech-item">Pandas</span>
+            </div>
+          </div>
+
+          <div class="tech-group">
+            <div class="tech-group-title">Infrastructure</div>
+            <div class="tech-list">
+              <span class="tech-item">Docker</span>
+              <span class="tech-item">PostgreSQL</span>
+              <span class="tech-item">Redis</span>
+              <span class="tech-item">Linux</span>
+              <span class="tech-item">Nginx</span>
+              <span class="tech-item">Celery</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         PROJECTS / CASE STUDIES
+    ========================================== -->
+
+    <section class="section section-border" id="projects">
+      <div class="container">
+
+        <div class="projects-header">
+          <div class="section-heading reveal">
+            <span class="eyebrow">SELECTED WORK</span>
+            <h2 class="section-title">
+              مهندسی در <span class="accent">عمل.</span>
+            </h2>
+            <p class="section-description">
+              نمونه‌هایی از حوزه‌هایی که می‌توانیم در آن‌ها
+              راهکارهای نرم‌افزاری و هوشمند طراحی و توسعه دهیم.
+            </p>
+          </div>
+
+          <a href="#contact" class="btn btn-outline reveal">
+            همکاری روی پروژه بعدی
+            <span class="btn-arrow">←</span>
+          </a>
+        </div>
+
+
+        <div class="projects-grid">
+
+          <!-- Project 1 -->
+          <article class="project-card reveal">
+
+            <div class="project-preview dark-preview">
+
+              <div class="dashboard-mockup">
+
+                <div class="mockup-header">
+                  <div class="mockup-logo"></div>
+                  <div class="mockup-avatar"></div>
+                </div>
+
+                <div class="mockup-body">
+                  <div class="mockup-sidebar"></div>
+
+                  <div class="mockup-content">
+
+                    <div class="mockup-stats">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+
+                    <div class="mockup-chart">
+                      <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+                        <path d="M0 80 C30 75 35 45 65 55 S105 75 130 40 S180 60 205 28 S260 35 300 10"
+                          stroke="#55D6C2" stroke-width="2" fill="none"/>
+                        <path d="M0 80 C30 75 35 45 65 55 S105 75 130 40 S180 60 205 28 S260 35 300 10 L300 100 L0 100Z"
+                          fill="rgba(85,214,194,.08)"/>
+                      </svg>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="project-content">
+              <span class="project-type">WEB APPLICATION / SAAS</span>
+              <h3>پلتفرم‌های مدیریتی و سازمانی</h3>
+              <p>
+                طراحی و توسعه سامانه‌های تحت وب برای مدیریت فرآیندها،
+                کاربران، اطلاعات و عملیات کسب‌وکار در یک محیط یکپارچه.
+              </p>
+
+              <div class="project-tags">
+                <span>DJANGO</span>
+                <span>REST API</span>
+                <span>POSTGRESQL</span>
+                <span>DOCKER</span>
+              </div>
+            </div>
+
+          </article>
+
+
+          <!-- Project 2 -->
+          <article class="project-card reveal reveal-delay-1">
+
+            <div class="project-preview ai-preview">
+              <div class="ai-orbit">
+                <div class="ai-core">AI</div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <span class="project-type">ARTIFICIAL INTELLIGENCE</span>
+              <h3>سیستم‌های هوشمند و تحلیل داده</h3>
+              <p>
+                توسعه راهکارهای مبتنی بر یادگیری ماشین،
+                پردازش اطلاعات و هوشمندسازی فرآیندهای تخصصی.
+              </p>
+
+              <div class="project-tags">
+                <span>PYTHON</span>
+                <span>PYTORCH</span>
+                <span>MACHINE LEARNING</span>
+              </div>
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         CTA
+    ========================================== -->
+
+    <section class="cta-section">
+      <div class="container cta-inner">
+
+        <div class="cta-content reveal">
+          <span class="eyebrow">LET'S BUILD SOMETHING</span>
+
+          <h2>
+            یک ایده داری؟ بیایید
+            <span class="accent">درست بسازیمش.</span>
+          </h2>
+
+          <p>
+            درباره چالش یا ایده‌ات با ما صحبت کن.
+            شاید شروع یک محصول ارزشمند همین‌جا باشد.
+          </p>
+        </div>
+
+        <div class="cta-actions reveal reveal-delay-1">
+          <a href="#contact" class="btn btn-primary">
+            درباره پروژه صحبت کنیم
+            <span class="btn-arrow">←</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         FAQ
+    ========================================== -->
+
+    <section class="section section-border" id="faq">
+      <div class="container faq-layout">
+
+        <div class="faq-intro reveal">
+          <span class="eyebrow">FAQ</span>
+
+          <h2 class="section-title">
+            سوالات <span class="accent">متداول.</span>
+          </h2>
+
+          <p>
+            اگر درباره نحوه همکاری، فرآیند توسعه
+            یا خدمات ما سوالی داری، پاسخ بعضی از
+            سوالات رایج را اینجا پیدا می‌کنی.
+          </p>
+        </div>
+
+
+        <div class="faq-list reveal reveal-delay-1">
+
+          <div class="faq-item open">
+            <button class="faq-question" aria-expanded="true">
+              Tensor Studio چه نوع پروژه‌هایی را انجام می‌دهد؟
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                تمرکز ما بر توسعه نرم‌افزارهای اختصاصی،
+                پلتفرم‌های تحت وب، سیستم‌های Backend،
+                راهکارهای هوش مصنوعی و زیرساخت‌های نرم‌افزاری است.
+                نوع پروژه پس از بررسی نیازمندی‌ها مشخص می‌شود.
+              </p>
+            </div>
+          </div>
+
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              آیا امکان توسعه یک محصول از صفر وجود دارد؟
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                بله. می‌توانیم از مرحله تحلیل ایده و طراحی معماری
+                شروع کنیم و مراحل طراحی، توسعه، تست و استقرار
+                محصول را تا رسیدن به نسخه قابل استفاده پیش ببریم.
+              </p>
+            </div>
+          </div>
+
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              هزینه و زمان اجرای پروژه چگونه تعیین می‌شود؟
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                هزینه و زمان به پیچیدگی پروژه، محدوده امکانات،
+                تکنولوژی‌های مورد نیاز و سطح زیرساخت بستگی دارد.
+                پس از بررسی اولیه، برآورد و پیشنهاد فنی ارائه می‌شود.
+              </p>
+            </div>
+          </div>
+
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              آیا پس از تحویل پروژه پشتیبانی ارائه می‌شود؟
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                بله. نوع و مدت پشتیبانی بر اساس توافق پروژه تعیین می‌شود.
+                این خدمات می‌تواند شامل رفع اشکال، به‌روزرسانی،
+                پایش عملکرد و توسعه قابلیت‌های جدید باشد.
+              </p>
+            </div>
+          </div>
+
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              آیا امکان همکاری در بخشی از یک پروژه وجود دارد؟
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                بله. بسته به نیاز پروژه می‌توانیم در بخش مشخصی
+                مانند Backend، طراحی API، هوش مصنوعی،
+                معماری سیستم یا زیرساخت همکاری کنیم.
+              </p>
+            </div>
+          </div>
+
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              چطور می‌توانم درخواست همکاری ثبت کنم؟
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                کافی است فرم تماس را تکمیل کنی و توضیح کوتاهی
+                درباره پروژه یا نیازت بنویسی.
+                پس از بررسی اطلاعات، برای ادامه گفتگو با تو ارتباط می‌گیریم.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         CONTACT
+    ========================================== -->
+
+    <section class="section contact-section section-border" id="contact">
+      <div class="container contact-grid">
+
+        <div class="contact-info reveal">
+
+          <span class="eyebrow">GET IN TOUCH</span>
+
+          <h2>
+            بیایید درباره
+            <span class="accent">ایده‌ات</span>
+            صحبت کنیم.
+          </h2>
+
+          <p>
+            فرقی نمی‌کند در ابتدای مسیر باشی یا به دنبال
+            توسعه یک سیستم موجود؛ جزئیات پروژه‌ات را برایمان بفرست
+            تا درباره بهترین مسیر فنی صحبت کنیم.
+          </p>
+
+
+          <div class="contact-method">
+
+            <div class="contact-method-icon">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M3 7L12 13L21 7"/>
+              </svg>
+            </div>
+
+            <div>
+              <small>ایمیل</small>
+              <strong>hello@tensorstudio.ir</strong>
+            </div>
+
+          </div>
+
+
+          <div class="contact-method">
+
+            <div class="contact-method-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 4H9L11 9L8.5 10.5C9.5 12.5 11.5 14.5 13.5 15.5L15 13L20 15V19C20 20 19 21 18 21C9.5 20.5 3.5 14.5 3 6C3 5 4 4 5 4Z"/>
+              </svg>
+            </div>
+
+            <div>
+              <small>تلفن تماس</small>
+              <strong>+98 900 000 0000</strong>
+            </div>
+
+          </div>
+
+
+          <div class="contact-method">
+
+            <div class="contact-method-icon">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7V12L15 14"/>
+              </svg>
+            </div>
+
+            <div>
+              <small>زمان پاسخ‌گویی</small>
+              <strong>شنبه تا پنجشنبه</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="contact-form reveal reveal-delay-1">
+
+          <div class="form-heading">
+            <h3>فرم درخواست همکاری</h3>
+            <p>اطلاعات زیر را وارد کن تا گفتگو را شروع کنیم.</p>
+          </div>
+
+          <form id="contactForm">
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="name">نام و نام خانوادگی</label>
+                <input
+                  type="text"
+                  id="name"
+                  class="form-control"
+                  placeholder="نام شما"
+                  required
+                  minlength="2"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="email">ایمیل</label>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="example@email.com"
+                  required
+                  dir="ltr"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="phone">شماره تماس</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  class="form-control"
+                  placeholder="09xxxxxxxxx"
+                  dir="ltr"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="service">حوزه مورد نظر</label>
+                <select id="service" class="form-control" required>
+                  <option value="">انتخاب کنید</option>
+                  <option value="software">توسعه نرم‌افزار</option>
+                  <option value="ai">هوش مصنوعی</option>
+                  <option value="backend">Backend و API</option>
+                  <option value="frontend">طراحی و توسعه رابط کاربری</option>
+                  <option value="devops">DevOps و زیرساخت</option>
+                  <option value="consulting">مشاوره فنی</option>
+                  <option value="other">سایر موارد</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="message">توضیحات پروژه</label>
+                <textarea
+                  id="message"
+                  class="form-control"
+                  placeholder="کمی درباره ایده، نیاز یا چالش پروژه‌ات بنویس..."
+                  required
+                  minlength="10"
+                ></textarea>
+              </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">
+              ارسال درخواست
+              <span class="btn-arrow">←</span>
+            </button>
+
+            <div id="formMessage" class="form-message" role="status"></div>
+
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =========================================
+       FOOTER
+  ========================================== -->
+
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-top">
+
+        <div class="footer-about">
+
+          <a href="#home" class="brand">
+            <svg class="brand-symbol" viewBox="0 0 48 48" fill="none">
+              <path d="M7 11H41" stroke="#55D6C2" stroke-width="3" stroke-linecap="round"/>
+              <path d="M24 11V40" stroke="#55D6C2" stroke-width="3" stroke-linecap="round"/>
+              <path d="M12 19L24 11L36 19" stroke="#55D6C2" stroke-width="2" opacity=".7"/>
+              <circle cx="7" cy="11" r="3" fill="#55D6C2"/>
+              <circle cx="41" cy="11" r="3" fill="#55D6C2"/>
+              <circle cx="24" cy="40" r="3" fill="#55D6C2"/>
+            </svg>
+
+            <span class="brand-name">TENSOR<span>.</span>STUDIO</span>
+          </a>
+
+          <p>
+            مهندسی نرم‌افزار و هوش مصنوعی برای ساخت
+            محصولات دیجیتال هوشمند، مقیاس‌پذیر و قابل اعتماد.
+          </p>
+
+        </div>
+
+
+        <div class="footer-column">
+          <h4>دسترسی سریع</h4>
+
+          <ul class="footer-links">
+            <li><a href="#home">خانه</a></li>
+            <li><a href="#about">درباره ما</a></li>
+            <li><a href="#services">خدمات</a></li>
+            <li><a href="#projects">پروژه‌ها</a></li>
+          </ul>
+
+        </div>
+
+
+        <div class="footer-column">
+          <h4>ارتباط با ما</h4>
+
+          <ul class="footer-links">
+            <li><a href="#contact">ثبت درخواست همکاری</a></li>
+            <li><a href="mailto:hello@tensorstudio.ir">ارسال ایمیل</a></li>
+            <li><a href="#faq">سوالات متداول</a></li>
+          </ul>
+
+        </div>
+
+      </div>
+
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> Tensor Studio. تمامی حقوق محفوظ است.</span>
+        <span class="mono">ENGINEERED WITH PURPOSE.</span>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- BACK TO TOP -->
+
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    ↑
+  </button>
+
+
+  <!-- =========================================
+       JAVASCRIPT
+  ========================================== -->
+
+  <script>
+    /* =========================================
+       01. NAVBAR SCROLL
+    ========================================= */
+
+    const navbar = document.getElementById("navbar");
+    const backToTop = document.getElementById("backToTop");
+
+    function handleScroll() {
+      const scrollPosition = window.scrollY;
+
+      navbar.classList.toggle("scrolled", scrollPosition > 30);
+      backToTop.classList.toggle("visible", scrollPosition > 500);
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+
+    /* =========================================
+       02. MOBILE MENU
+    ========================================= */
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const navItems = navLinks.querySelectorAll("a");
+
+    function closeMenu() {
+      menuToggle.classList.remove("active");
+      navLinks.classList.remove("open");
+      document.body.classList.remove("menu-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.classList.toggle("active", isOpen);
+      document.body.classList.toggle("menu-open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navItems.forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", event => {
+      const clickedInsideMenu =
+        navLinks.contains(event.target) ||
+        menuToggle.contains(event.target);
+
+      if (!clickedInsideMenu && navLinks.classList.contains("open")) {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 850) {
+        closeMenu();
+      }
+    });
+
+
+    /* =========================================
+       03. SCROLL REVEAL
+    ========================================= */
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+      });
+
+      revealElements.forEach(element => {
+        revealObserver.observe(element);
+      });
+    } else {
+      revealElements.forEach(element => {
+        element.classList.add("visible");
+      });
+    }
+
+
+    /* =========================================
+       04. FAQ ACCORDION
+    ========================================= */
+
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    function setFaqHeight(item, open) {
+      const answer = item.querySelector(".faq-answer");
+      const button = item.querySelector(".faq-question");
+
+      if (open) {
+        answer.style.maxHeight = answer.scrollHeight + "px";
+        item.classList.add("open");
+        button.setAttribute("aria-expanded", "true");
+      } else {
+        answer.style.maxHeight = "0px";
+        item.classList.remove("open");
+        button.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    faqItems.forEach(item => {
+      const button = item.querySelector(".faq-question");
+      const isOpen = item.classList.contains("open");
+
+      setFaqHeight(item, isOpen);
+
+      button.addEventListener("click", () => {
+        const currentlyOpen = item.classList.contains("open");
+
+        faqItems.forEach(otherItem => {
+          setFaqHeight(otherItem, false);
+        });
+
+        if (!currentlyOpen) {
+          setFaqHeight(item, true);
+        }
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      faqItems.forEach(item => {
+        if (item.classList.contains("open")) {
+          const answer = item.querySelector(".faq-answer");
+          answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+      });
+    });
+
+
+    /* =========================================
+       05. BACK TO TOP
+    ========================================= */
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+
+    /* =========================================
+       06. CURRENT YEAR
+    ========================================= */
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+
+    /* =========================================
+       07. CONTACT FORM VALIDATION
+    ========================================= */
+
+    const contactForm = document.getElementById("contactForm");
+    const formMessage = document.getElementById("formMessage");
+
+    contactForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (name.length < 2 || message.length < 10) {
+        formMessage.className = "form-message error";
+        formMessage.textContent = "لطفاً اطلاعات را به شکل صحیح و کامل وارد کنید.";
+        return;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailPattern.test(email)) {
+        formMessage.className = "form-message error";
+        formMessage.textContent = "لطفاً یک آدرس ایمیل معتبر وارد کنید.";
+        return;
+      }
+
+      /*
+        این فرم در نسخه فعلی فقط اعتبارسنجی سمت مرورگر دارد.
+        برای ارسال واقعی اطلاعات، باید آن را به API سمت سرور متصل کنید.
+      */
+
+      formMessage.className = "form-message success";
+      formMessage.textContent =
+        "اطلاعات فرم معتبر است. برای فعال‌سازی ارسال درخواست، فرم را به API متصل کنید.";
+
+      // در این نسخه ارسال واقعی انجام نمی‌شود.
+    });
+
+
+    /* =========================================
+       08. HERO NETWORK CANVAS
+    ========================================= */
+
+    const canvas = document.getElementById("networkCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let particles = [];
+    let animationFrame = null;
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvasWidth = rect.width;
+      canvasHeight = rect.height;
+
+      canvas.width = canvasWidth * dpr;
+      canvas.height = canvasHeight * dpr;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      createParticles();
+      drawNetwork();
+    }
+
+    function createParticles() {
+      particles = [];
+
+      const count = Math.max(
+        20,
+        Math.min(42, Math.floor(canvasWidth / 12))
+      );
+
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvasWidth,
+          y: Math.random() * canvasHeight,
+          vx: (Math.random() - 0.5) * 0.23,
+          vy: (Math.random() - 0.5) * 0.23,
+          radius: Math.random() * 1.5 + 0.6
+        });
+      }
+    }
+
+    function drawNetwork() {
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+      particles.forEach((particle, index) => {
+
+        if (!reducedMotion) {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+
+          if (particle.x < 0 || particle.x > canvasWidth) {
+            particle.vx *= -1;
+          }
+
+          if (particle.y < 0 || particle.y > canvasHeight) {
+            particle.vy *= -1;
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(
+          particle.x,
+          particle.y,
+          particle.radius,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fillStyle = "rgba(85,214,194,.55)";
+        ctx.fill();
+
+        for (let j = index + 1; j < particles.length; j++) {
+          const other = particles[j];
+
+          const dx = particle.x - other.x;
+          const dy = particle.y - other.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 115) {
+            const opacity = (1 - distance / 115) * 0.16;
+
+            ctx.beginPath();
+            ctx.moveTo(particle.x, particle.y);
+            ctx.lineTo(other.x, other.y);
+            ctx.strokeStyle = `rgba(85,214,194,${opacity})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+      });
+
+      if (!reducedMotion) {
+        animationFrame = requestAnimationFrame(drawNetwork);
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      const canvasObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !reducedMotion) {
+            if (!animationFrame) {
+              drawNetwork();
+            }
+          } else {
+            cancelAnimationFrame(animationFrame);
+            animationFrame = null;
+          }
+        });
+      });
+
+      canvasObserver.observe(canvas);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+  </script>
+
+</body>
+</html>

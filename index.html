@@ -6,7 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1015">
   <meta name="description" content="تنسور استودیو؛ طراحی و توسعه نرم‌افزارهای اختصاصی، محصولات هوشمند و راهکارهای مبتنی بر هوش مصنوعی.">
-  <title>Tensor Studio | مهندسی نرم‌افزار و هوش مصنوعی</title>
+  <title>Tensor Studio</title>
+  <!-- فایل لوگو را با نام logo.png کنار index.html قرار دهید. -->
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="apple-touch-icon" href="./logo.png">
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,13 +79,8 @@
       text-decoration: none;
     }
 
-    button,
-    input,
-    textarea {
-      font: inherit;
-    }
-
     button {
+      font: inherit;
       cursor: pointer;
     }
 
@@ -251,9 +249,41 @@
       flex-shrink: 0;
     }
 
-    .brand-symbol {
-      width: 39px;
-      height: 39px;
+    .brand-mark {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(85, 214, 194, .24);
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(85, 214, 194, .12), rgba(85, 214, 194, .025));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+    }
+
+    .brand-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 5px;
+    }
+
+    .brand-fallback {
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 23px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .brand-fallback:not([hidden]) {
+      display: grid;
     }
 
     .brand-name {
@@ -410,11 +440,6 @@
 
     .hero h1 .line {
       display: block;
-    }
-
-    .hero h1 .outline-text {
-      color: transparent;
-      -webkit-text-stroke: 1px var(--accent);
     }
 
     .hero-description {
@@ -807,6 +832,179 @@
       color: var(--text-muted);
       font-size: 11px;
       line-height: 1.9;
+    }
+
+
+    /* =========================================
+       07. FOUNDER
+    ========================================= */
+
+    .founder-section {
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 18% 52%, rgba(85,214,194,.055), transparent 38%),
+        var(--bg);
+    }
+
+    .founder-layout {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      align-items: center;
+      gap: 82px;
+    }
+
+    .founder-visual {
+      min-height: 350px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background:
+        linear-gradient(rgba(85,214,194,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85,214,194,.035) 1px, transparent 1px),
+        linear-gradient(145deg, rgba(18,27,35,.95), rgba(11,16,21,.96));
+      background-size: 30px 30px, 30px 30px, auto;
+      isolation: isolate;
+    }
+
+    .founder-visual::before,
+    .founder-visual::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(85,214,194,.15);
+      border-radius: 50%;
+      aspect-ratio: 1;
+    }
+
+    .founder-visual::before {
+      width: 76%;
+    }
+
+    .founder-visual::after {
+      width: 54%;
+      border-color: rgba(85,214,194,.1);
+    }
+
+    .founder-monogram {
+      color: transparent;
+      font-family: var(--mono);
+      font-size: clamp(130px, 19vw, 205px);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -14px;
+      padding-inline-end: 14px;
+      -webkit-text-stroke: 1px rgba(85,214,194,.78);
+      text-shadow: 0 0 55px rgba(85,214,194,.1);
+      user-select: none;
+    }
+
+    .founder-visual-label {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-soft);
+      background: rgba(11,16,21,.75);
+      font-family: var(--mono);
+      font-size: 9px;
+      direction: ltr;
+      letter-spacing: .5px;
+    }
+
+    .founder-visual-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(85,214,194,.08);
+    }
+
+    .founder-visual-index {
+      position: absolute;
+      bottom: 17px;
+      left: 18px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 9px;
+      direction: ltr;
+      letter-spacing: 1px;
+    }
+
+    .founder-content .section-title {
+      margin-bottom: 18px;
+    }
+
+    .founder-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 17px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .7px;
+      direction: ltr;
+    }
+
+    .founder-role::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .founder-content > p {
+      max-width: 660px;
+      color: var(--text-soft);
+      font-size: 13px;
+      line-height: 2.35;
+    }
+
+    .founder-focus {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 25px 0 30px;
+    }
+
+    .founder-focus span {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: #b7c5ca;
+      background: rgba(255,255,255,.018);
+      font-family: var(--mono);
+      font-size: 9px;
+      direction: ltr;
+      transition: color var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .founder-focus span:hover {
+      color: var(--accent);
+      border-color: rgba(85,214,194,.32);
+      background: var(--accent-soft);
+    }
+
+    .founder-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .founder-note {
+      color: var(--text-muted);
+      font-size: 10px;
     }
 
     /* =========================================
@@ -1392,8 +1590,9 @@
 
     .contact-grid {
       display: grid;
-      grid-template-columns: .85fr 1.15fr;
-      gap: 80px;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: start;
+      gap: 72px;
     }
 
     .contact-info h2 {
@@ -1406,162 +1605,149 @@
       color: var(--text-soft);
       font-size: 13px;
       line-height: 2.2;
-      margin-bottom: 40px;
+      margin-bottom: 0;
+      max-width: 470px;
     }
 
-    .contact-method {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 23px;
-    }
-
-    .contact-method-icon {
-      width: 40px;
-      height: 40px;
+    .contact-panel {
+      padding: 28px;
       border: 1px solid var(--border);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(255,255,255,.025), rgba(255,255,255,.008));
+      box-shadow: 0 18px 50px rgba(0,0,0,.12);
     }
 
-    .contact-method-icon svg {
-      width: 17px;
-      height: 17px;
+    .contact-panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .contact-panel-heading h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .contact-panel-heading span {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 1px;
+      direction: ltr;
+      white-space: nowrap;
+    }
+
+    .contact-details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .contact-card {
+      min-width: 0;
+      min-height: 122px;
+      padding: 17px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 15px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: rgba(11, 16, 21, .42);
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+
+    a.contact-card:hover {
+      border-color: rgba(85,214,194,.4);
+      background: rgba(85,214,194,.045);
+      transform: translateY(-3px);
+    }
+
+    .contact-card-top {
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(85,214,194,.2);
+      border-radius: 8px;
+      color: var(--accent);
+      background: rgba(85,214,194,.055);
+    }
+
+    .contact-card-top svg {
+      width: 16px;
+      height: 16px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.5;
+      stroke-width: 1.6;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    .contact-method div:last-child {
+    .contact-card-copy {
       display: flex;
       flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      width: 100%;
     }
 
-    .contact-method small {
+    .contact-card-copy small {
       color: var(--text-muted);
       font-size: 10px;
     }
 
-    .contact-method strong {
+    .contact-card-copy strong {
+      color: var(--text);
       font-size: 12px;
       font-weight: 500;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-card-copy strong[dir="ltr"] {
+      text-align: left;
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .inline-contact-link {
+      display: inline-block;
+      color: var(--accent);
       direction: ltr;
-      text-align: right;
+      white-space: nowrap;
+      transition: color var(--transition);
     }
 
-    .contact-form {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.015);
-      border-radius: 10px;
-      padding: 32px;
+    .inline-contact-link:hover {
+      color: #8cebdc;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    .form-heading {
-      margin-bottom: 27px;
-    }
-
-    .form-heading h3 {
-      font-size: 18px;
-      margin-bottom: 7px;
-    }
-
-    .form-heading p {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .form-group {
+    .contact-panel-note {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    .form-group label {
-      font-size: 11px;
-      color: #c4d0d5;
-    }
-
-    .form-control {
-      width: 100%;
-      height: 47px;
-      background: #0d151b;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      outline: none;
-      color: var(--text);
-      padding: 0 13px;
-      font-size: 12px;
-      transition: border-color var(--transition);
-    }
-
-    .form-control::placeholder {
-      color: #52616a;
-    }
-
-    .form-control:focus {
-      border-color: rgba(85,214,194,.65);
-    }
-
-    textarea.form-control {
-      height: 125px;
-      resize: vertical;
-      padding: 12px 13px;
+      align-items: center;
+      gap: 9px;
+      margin-top: 18px;
+      color: var(--text-muted);
+      font-size: 10px;
       line-height: 2;
     }
 
-    select.form-control {
-      appearance: none;
-      cursor: pointer;
-    }
-
-    select.form-control option {
-      background: #111b22;
-      color: var(--text);
-    }
-
-    .form-submit {
-      width: 100%;
-      border: 0;
-    }
-
-    .form-message {
-      display: none;
-      font-size: 11px;
-      margin-top: 15px;
-      padding: 11px 13px;
-      border-radius: 6px;
-      line-height: 1.9;
-    }
-
-    .form-message.success {
-      display: block;
-      color: var(--accent);
-      background: rgba(85,214,194,.08);
-      border: 1px solid rgba(85,214,194,.2);
-    }
-
-    .form-message.error {
-      display: block;
-      color: #ff9e9e;
-      background: rgba(255,100,100,.07);
-      border: 1px solid rgba(255,100,100,.2);
+    .contact-panel-note::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex: 0 0 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(85,214,194,.08);
     }
 
     /* =========================================
@@ -1870,9 +2056,10 @@
         top: 72px;
       }
 
-      .brand-symbol {
-        width: 34px;
-        height: 34px;
+      .brand-mark {
+        width: 35px;
+        height: 35px;
+        flex-basis: 35px;
       }
 
       .brand-name {
@@ -2070,18 +2257,6 @@
         font-size: 12px;
       }
 
-      .contact-form {
-        padding: 22px 17px;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .form-group.full {
-        grid-column: auto;
-      }
 
       .footer-top {
         grid-template-columns: 1fr 1fr;
@@ -2119,6 +2294,187 @@
         transform: none;
       }
     }
+
+
+    /* =========================================
+       FINAL POLISH & RESPONSIVE SAFETY
+    ========================================= */
+
+    :root {
+      color-scheme: dark;
+      --focus-ring: 0 0 0 3px rgba(85,214,194,.22);
+    }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .hero-grid > *,
+    .about-grid > *,
+    .founder-layout > *,
+    .tech-layout > *,
+    .projects-grid > *,
+    .contact-grid > *,
+    .footer-top > * {
+      min-width: 0;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      box-shadow: var(--focus-ring);
+    }
+
+    .nav-links a,
+    .footer-links a,
+    .service-link,
+    .btn,
+    .project-card,
+    .service-card,
+    .contact-card {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .section-heading,
+    .contact-info,
+    .founder-content {
+      min-width: 0;
+    }
+
+    .section-title,
+    .hero h1,
+    .contact-info h2 {
+      text-wrap: balance;
+    }
+
+    .hero-description,
+    .section-description,
+    .contact-info > p,
+    .founder-content > p {
+      text-wrap: pretty;
+    }
+
+    @media (max-width: 1050px) {
+      .founder-layout {
+        gap: 48px;
+      }
+
+      .contact-grid {
+        gap: 42px;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .founder-layout {
+        grid-template-columns: 1fr;
+        gap: 34px;
+      }
+
+      .founder-visual {
+        width: 100%;
+        max-width: 560px;
+        min-height: 285px;
+        margin-inline: auto;
+      }
+
+      .founder-content {
+        max-width: 700px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .contact-info {
+        max-width: 650px;
+      }
+
+      .contact-panel {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .founder-visual {
+        min-height: 245px;
+      }
+
+      .founder-monogram {
+        font-size: 145px;
+      }
+
+      .founder-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .founder-actions .btn {
+        width: 100%;
+      }
+
+      .contact-panel {
+        padding: 20px 16px;
+      }
+
+      .contact-details-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .contact-card {
+        min-height: 94px;
+        padding: 13px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 13px;
+      }
+
+      .contact-card-copy strong[dir="ltr"] {
+        font-size: 10px;
+      }
+
+      .contact-panel-heading {
+        align-items: flex-start;
+      }
+
+      .hero-actions .btn {
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .container {
+        width: calc(100% - 28px);
+      }
+
+      .brand-name {
+        font-size: 13px;
+      }
+
+      .hero h1 {
+        font-size: 35px;
+        letter-spacing: -1.5px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-meta {
+        gap: 11px;
+      }
+    }
+
   </style>
 </head>
 
@@ -2132,15 +2488,10 @@
     <div class="container nav-inner">
 
       <a href="#home" class="brand" aria-label="Tensor Studio">
-        <svg class="brand-symbol" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M7 11H41" stroke="#55D6C2" stroke-width="3" stroke-linecap="round"/>
-          <path d="M24 11V40" stroke="#55D6C2" stroke-width="3" stroke-linecap="round"/>
-          <path d="M12 19L24 11L36 19" stroke="#55D6C2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
-          <circle cx="7" cy="11" r="3" fill="#55D6C2"/>
-          <circle cx="41" cy="11" r="3" fill="#55D6C2"/>
-          <circle cx="24" cy="40" r="3" fill="#55D6C2"/>
-          <circle cx="24" cy="11" r="3.5" fill="#0B1015" stroke="#55D6C2" stroke-width="2"/>
-        </svg>
+        <span class="brand-mark" aria-hidden="true">
+          <img class="brand-image" src="./logo.png" alt="" width="40" height="40" data-logo>
+          <span class="brand-fallback" hidden>T</span>
+        </span>
 
         <span class="brand-name">TENSOR<span>.</span>STUDIO</span>
       </a>
@@ -2148,6 +2499,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">خانه</a></li>
         <li><a href="#about">درباره ما</a></li>
+        <li><a href="#founder">بنیان‌گذار</a></li>
         <li><a href="#services">خدمات</a></li>
         <li><a href="#process">فرآیند همکاری</a></li>
         <li><a href="#projects">پروژه‌ها</a></li>
@@ -2160,7 +2512,7 @@
           <span class="btn-arrow">←</span>
         </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
           <span></span>
           <span></span>
         </button>
@@ -2181,15 +2533,14 @@
 
         <div class="hero-content reveal">
 
-          <div class="hero-label">
+          <!-- <div class="hero-label">
             <span class="status-dot"></span>
             مهندسی نرم‌افزار در کنار هوش مصنوعی
-          </div>
+          </div> -->
 
           <h1>
             <span class="line">ایده‌های بزرگ،</span>
             <span class="line">با مهندسی <span class="accent">هوشمند.</span></span>
-            <span class="line outline-text">فراتر از کدنویسی.</span>
           </h1>
 
           <p class="hero-description">
@@ -2348,7 +2699,7 @@
 
         <div class="about-content reveal reveal-delay-1">
 
-          <span class="eyebrow">ABOUT TENSOR STUDIO</span>
+          <!-- <span class="eyebrow">ABOUT TENSOR STUDIO</span> -->
 
           <h2 class="section-title">
             فناوری زمانی ارزشمند است که
@@ -2391,6 +2742,69 @@
               <span>تبدیل ایده به تجربه‌ای کاربردی و قابل اعتماد</span>
             </div>
 
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+
+
+    <!-- =========================================
+     FOUNDER
+    ========================================== -->
+
+    <section class="section founder-section section-border" id="founder">
+      <div class="container founder-layout">
+
+        <!-- Clickable Founder Visual -->
+        <a
+          href="./founder.html"
+          class="founder-visual reveal"
+          aria-label="مشاهده صفحه اختصاصی سروش، بنیان‌گذار Tensor Studio"
+          title="آشنایی بیشتر با بنیان‌گذار"
+        >
+          <span class="founder-visual-label">FOUNDER / ENGINEERING</span>
+          <span class="founder-monogram" aria-hidden="true">S</span>
+          <span class="founder-visual-index">TENSOR STUDIO · 001</span>
+        </a>
+
+        <!-- Founder Information -->
+        <div class="founder-content reveal reveal-delay-1">
+
+          <h2 class="section-title">
+            پشت هر سیستم خوب،
+            <span class="accent">یک نگاه مهندسی</span>
+            دقیق قرار دارد.
+          </h2>
+
+          <p>
+            سروش، بنیان‌گذار و مدیرعامل Tensor Studio و TensorHub است.
+            او به‌عنوان مهندس Backend و Full-Stack بر طراحی معماری سیستم،
+            توسعه نرم‌افزارهای وب و موبایل و ساخت راهکارهای مبتنی بر هوش مصنوعی
+            و یادگیری ماشین تمرکز دارد. هدف او ساخت محصولاتی است که در کنار
+            تجربه کاربری مناسب، از نظر فنی قابل اتکا و توسعه‌پذیر باشند.
+          </p>
+
+          <div class="founder-focus" aria-label="حوزه‌های تخصصی">
+            <span>Python</span>
+            <span>Django</span>
+            <span>System Architecture</span>
+            <span>Web &amp; Mobile</span>
+            <span>AI / ML</span>
+          </div>
+
+          <div class="founder-actions">
+            <a
+              href="./founder.html"
+              class="btn btn-primary"
+              aria-label="رفتن به صفحه اختصاصی بنیان‌گذار Tensor Studio"
+            >
+              آشنایی بیشتر با بنیان‌گذار
+              <span class="btn-arrow">←</span>
+            </a>
           </div>
 
         </div>
@@ -2618,7 +3032,7 @@
       <div class="container">
 
         <div class="section-heading reveal">
-          <span class="eyebrow">HOW WE WORK</span>
+          <!-- <span class="eyebrow">HOW WE WORK</span> -->
           <h2 class="section-title">
             یک مسیر شفاف، از <span class="accent">ایده تا اجرا.</span>
           </h2>
@@ -2684,7 +3098,7 @@
       <div class="container tech-layout">
 
         <div class="tech-intro reveal">
-          <span class="eyebrow">OUR TECHNOLOGY STACK</span>
+          <!-- <span class="eyebrow">OUR TECHNOLOGY STACK</span> -->
 
           <h2 class="section-title">
             ابزار مناسب،
@@ -2760,7 +3174,7 @@
 
         <div class="projects-header">
           <div class="section-heading reveal">
-            <span class="eyebrow">SELECTED WORK</span>
+            <!-- <span class="eyebrow">SELECTED WORK</span> -->
             <h2 class="section-title">
               مهندسی در <span class="accent">عمل.</span>
             </h2>
@@ -2877,7 +3291,7 @@
       <div class="container cta-inner">
 
         <div class="cta-content reveal">
-          <span class="eyebrow">LET'S BUILD SOMETHING</span>
+          <!-- <span class="eyebrow">LET'S BUILD SOMETHING</span> -->
 
           <h2>
             یک ایده داری؟ بیایید
@@ -2909,7 +3323,7 @@
       <div class="container faq-layout">
 
         <div class="faq-intro reveal">
-          <span class="eyebrow">FAQ</span>
+          <!-- <span class="eyebrow">FAQ</span> -->
 
           <h2 class="section-title">
             سوالات <span class="accent">متداول.</span>
@@ -3014,9 +3428,11 @@
 
             <div class="faq-answer">
               <p>
-                کافی است فرم تماس را تکمیل کنی و توضیح کوتاهی
-                درباره پروژه یا نیازت بنویسی.
-                پس از بررسی اطلاعات، برای ادامه گفتگو با تو ارتباط می‌گیریم.
+                برای شروع گفتگو می‌توانی مستقیماً از طریق ایمیل
+                <a class="inline-contact-link" href="mailto:soroosh1381amir@gmail.com" dir="ltr">soroosh1381amir@gmail.com</a>
+                یا تلگرام
+                <a class="inline-contact-link" href="https://t.me/tensor_hub" target="_blank" rel="noopener noreferrer" dir="ltr">@tensor_hub</a>
+                با ما در ارتباط باش. راه‌های تماس در بخش ارتباط با ما نیز قرار دارند.
               </p>
             </div>
           </div>
@@ -3035,8 +3451,7 @@
       <div class="container contact-grid">
 
         <div class="contact-info reveal">
-
-          <span class="eyebrow">GET IN TOUCH</span>
+          <!-- <span class="eyebrow">GET IN TOUCH</span> -->
 
           <h2>
             بیایید درباره
@@ -3045,146 +3460,96 @@
           </h2>
 
           <p>
-            فرقی نمی‌کند در ابتدای مسیر باشی یا به دنبال
-            توسعه یک سیستم موجود؛ جزئیات پروژه‌ات را برایمان بفرست
-            تا درباره بهترین مسیر فنی صحبت کنیم.
+            برای شروع یک همکاری تازه، مطرح‌کردن ایده یا بررسی یک چالش فنی،
+            از راه‌های ارتباطی زیر مستقیماً با ما در تماس باش.
+            خوشحال می‌شویم درباره مسیر مناسب پروژه‌ات گفتگو کنیم.
           </p>
-
-
-          <div class="contact-method">
-
-            <div class="contact-method-icon">
-              <svg viewBox="0 0 24 24">
-                <rect x="3" y="5" width="18" height="14" rx="2"/>
-                <path d="M3 7L12 13L21 7"/>
-              </svg>
-            </div>
-
-            <div>
-              <small>ایمیل</small>
-              <strong>hello@tensorstudio.ir</strong>
-            </div>
-
-          </div>
-
-
-          <div class="contact-method">
-
-            <div class="contact-method-icon">
-              <svg viewBox="0 0 24 24">
-                <path d="M5 4H9L11 9L8.5 10.5C9.5 12.5 11.5 14.5 13.5 15.5L15 13L20 15V19C20 20 19 21 18 21C9.5 20.5 3.5 14.5 3 6C3 5 4 4 5 4Z"/>
-              </svg>
-            </div>
-
-            <div>
-              <small>تلفن تماس</small>
-              <strong>+98 900 000 0000</strong>
-            </div>
-
-          </div>
-
-
-          <div class="contact-method">
-
-            <div class="contact-method-icon">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 7V12L15 14"/>
-              </svg>
-            </div>
-
-            <div>
-              <small>زمان پاسخ‌گویی</small>
-              <strong>شنبه تا پنجشنبه</strong>
-            </div>
-
-          </div>
-
         </div>
 
-
-        <div class="contact-form reveal reveal-delay-1">
-
-          <div class="form-heading">
-            <h3>فرم درخواست همکاری</h3>
-            <p>اطلاعات زیر را وارد کن تا گفتگو را شروع کنیم.</p>
+        <div class="contact-panel reveal reveal-delay-1">
+          <div class="contact-panel-heading">
+            <h3>راه‌های ارتباطی</h3>
+            <!-- <span>LET'S CONNECT</span> -->
           </div>
 
-          <form id="contactForm">
+          <div class="contact-details-grid">
 
-            <div class="form-grid">
+            <a class="contact-card" href="mailto:soroosh1381amir@gmail.com" aria-label="ارسال ایمیل به Tensor Studio">
+              <span class="contact-card-top" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="M3 7l9 6 9-6"/>
+                </svg>
+              </span>
+              <span class="contact-card-copy">
+                <small>ایمیل</small>
+                <strong dir="ltr">soroosh1381amir@gmail.com</strong>
+              </span>
+            </a>
 
-              <div class="form-group">
-                <label for="name">نام و نام خانوادگی</label>
-                <input
-                  type="text"
-                  id="name"
-                  class="form-control"
-                  placeholder="نام شما"
-                  required
-                  minlength="2"
-                >
-              </div>
+            <a class="contact-card" href="https://t.me/tensor_hub" target="_blank" rel="noopener noreferrer" aria-label="ارتباط با Tensor Studio در تلگرام">
+              <span class="contact-card-top" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 3L3.8 9.7c-.9.35-.85 1.65.08 1.94l4.4 1.4 1.55 4.8c.3.92 1.52 1.13 2.12.37l2.45-3.1 4.25 3.08c.76.55 1.82.13 2.01-.79L23 4.35C23.22 3.3 22 2.6 21 3Z"/>
+                  <path d="M8.3 13.04L18.6 6.5 11 14.2"/>
+                </svg>
+              </span>
+              <span class="contact-card-copy">
+                <small>تلگرام</small>
+                <strong dir="ltr">@tensor_hub</strong>
+              </span>
+            </a>
 
-              <div class="form-group">
-                <label for="email">ایمیل</label>
-                <input
-                  type="email"
-                  id="email"
-                  class="form-control"
-                  placeholder="example@email.com"
-                  required
-                  dir="ltr"
-                >
-              </div>
+            <a
+              class="contact-card"
+              href="https://www.instagram.com/tensor_.studio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="مشاهده صفحه اینستاگرام Tensor Studio"
+            >
+              <span class="contact-card-top" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
 
-              <div class="form-group">
-                <label for="phone">شماره تماس</label>
-                <input
-                  type="tel"
-                  id="phone"
-                  class="form-control"
-                  placeholder="09xxxxxxxxx"
-                  dir="ltr"
-                >
-              </div>
+              <span class="contact-card-copy">
+                <small>اینستاگرام</small>
+                <strong dir="ltr">@tensor_.studio</strong>
+              </span>
+            </a>
 
-              <div class="form-group">
-                <label for="service">حوزه مورد نظر</label>
-                <select id="service" class="form-control" required>
-                  <option value="">انتخاب کنید</option>
-                  <option value="software">توسعه نرم‌افزار</option>
-                  <option value="ai">هوش مصنوعی</option>
-                  <option value="backend">Backend و API</option>
-                  <option value="frontend">طراحی و توسعه رابط کاربری</option>
-                  <option value="devops">DevOps و زیرساخت</option>
-                  <option value="consulting">مشاوره فنی</option>
-                  <option value="other">سایر موارد</option>
-                </select>
-              </div>
-
-              <div class="form-group full">
-                <label for="message">توضیحات پروژه</label>
-                <textarea
-                  id="message"
-                  class="form-control"
-                  placeholder="کمی درباره ایده، نیاز یا چالش پروژه‌ات بنویس..."
-                  required
-                  minlength="10"
-                ></textarea>
-              </div>
-
+            <div class="contact-card">
+              <span class="contact-card-top" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2"/>
+                </svg>
+              </span>
+              <span class="contact-card-copy">
+                <small>زمان پاسخ‌گویی</small>
+                <strong>شنبه تا پنجشنبه</strong>
+              </span>
             </div>
 
-            <button type="submit" class="btn btn-primary form-submit">
-              ارسال درخواست
-              <span class="btn-arrow">←</span>
-            </button>
+            <div class="contact-card">
+              <span class="contact-card-top" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+              </span>
+              <span class="contact-card-copy">
+                <small>نشانی</small>
+                <strong>خراسان رضوی - مشهد</strong>
+              </span>
+            </div>
 
-            <div id="formMessage" class="form-message" role="status"></div>
+          </div>
 
-          </form>
-
+          <p class="contact-panel-note">برای شروع گفتگو، ایمیل بزن یا از طریق تلگرام پیام بده.</p>
         </div>
 
       </div>
@@ -3205,14 +3570,10 @@
         <div class="footer-about">
 
           <a href="#home" class="brand">
-            <svg class="brand-symbol" viewBox="0 0 48 48" fill="none">
-              <path d="M7 11H41" stroke="#55D6C2" stroke-width="3" stroke-linecap="round"/>
-              <path d="M24 11V40" stroke="#55D6C2" stroke-width="3" stroke-linecap="round"/>
-              <path d="M12 19L24 11L36 19" stroke="#55D6C2" stroke-width="2" opacity=".7"/>
-              <circle cx="7" cy="11" r="3" fill="#55D6C2"/>
-              <circle cx="41" cy="11" r="3" fill="#55D6C2"/>
-              <circle cx="24" cy="40" r="3" fill="#55D6C2"/>
-            </svg>
+            <span class="brand-mark" aria-hidden="true">
+              <img class="brand-image" src="./logo.png" alt="" width="40" height="40" data-logo>
+              <span class="brand-fallback" hidden>T</span>
+            </span>
 
             <span class="brand-name">TENSOR<span>.</span>STUDIO</span>
           </a>
@@ -3231,6 +3592,7 @@
           <ul class="footer-links">
             <li><a href="#home">خانه</a></li>
             <li><a href="#about">درباره ما</a></li>
+            <li><a href="#founder">بنیان‌گذار</a></li>
             <li><a href="#services">خدمات</a></li>
             <li><a href="#projects">پروژه‌ها</a></li>
           </ul>
@@ -3242,8 +3604,9 @@
           <h4>ارتباط با ما</h4>
 
           <ul class="footer-links">
-            <li><a href="#contact">ثبت درخواست همکاری</a></li>
-            <li><a href="mailto:hello@tensorstudio.ir">ارسال ایمیل</a></li>
+            <li><a href="#contact">شروع گفتگو</a></li>
+            <li><a href="mailto:soroosh1381amir@gmail.com">ارسال ایمیل</a></li>
+            <li><a href="https://t.me/tensor_hub" target="_blank" rel="noopener noreferrer">تلگرام</a></li>
             <li><a href="#faq">سوالات متداول</a></li>
           </ul>
 
@@ -3263,7 +3626,7 @@
 
   <!-- BACK TO TOP -->
 
-  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+  <button type="button" class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
     ↑
   </button>
 
@@ -3435,52 +3798,6 @@
 
 
     /* =========================================
-       07. CONTACT FORM VALIDATION
-    ========================================= */
-
-    const contactForm = document.getElementById("contactForm");
-    const formMessage = document.getElementById("formMessage");
-
-    contactForm.addEventListener("submit", event => {
-      event.preventDefault();
-
-      if (!contactForm.checkValidity()) {
-        contactForm.reportValidity();
-        return;
-      }
-
-      const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const message = document.getElementById("message").value.trim();
-
-      if (name.length < 2 || message.length < 10) {
-        formMessage.className = "form-message error";
-        formMessage.textContent = "لطفاً اطلاعات را به شکل صحیح و کامل وارد کنید.";
-        return;
-      }
-
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-      if (!emailPattern.test(email)) {
-        formMessage.className = "form-message error";
-        formMessage.textContent = "لطفاً یک آدرس ایمیل معتبر وارد کنید.";
-        return;
-      }
-
-      /*
-        این فرم در نسخه فعلی فقط اعتبارسنجی سمت مرورگر دارد.
-        برای ارسال واقعی اطلاعات، باید آن را به API سمت سرور متصل کنید.
-      */
-
-      formMessage.className = "form-message success";
-      formMessage.textContent =
-        "اطلاعات فرم معتبر است. برای فعال‌سازی ارسال درخواست، فرم را به API متصل کنید.";
-
-      // در این نسخه ارسال واقعی انجام نمی‌شود.
-    });
-
-
-    /* =========================================
        08. HERO NETWORK CANVAS
     ========================================= */
 
@@ -3605,6 +3922,25 @@
 
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
+
+
+    /* =========================================
+       LOGO FALLBACK
+    ========================================= */
+
+    document.querySelectorAll("img[data-logo]").forEach(img => {
+      const showFallback = () => {
+        img.hidden = true;
+        const fallback = img.nextElementSibling;
+        if (fallback) fallback.hidden = false;
+      };
+
+      img.addEventListener("error", showFallback, { once: true });
+
+      if (img.complete && img.naturalWidth === 0) {
+        showFallback();
+      }
+    });
 
   </script>
 

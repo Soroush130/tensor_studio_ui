@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,22 +22,6 @@
     ========================================= */
 
     :root {
-      --bg: #0b1015;
-      --bg-soft: #10171e;
-      --surface: #121b23;
-      --surface-light: #17232c;
-
-      --text: #f0f4f5;
-      --text-soft: #a2afb7;
-      --text-muted: #71818b;
-
-      --accent: #55d6c2;
-      --accent-dark: #2da996;
-      --accent-soft: rgba(85, 214, 194, .09);
-
-      --border: rgba(220, 240, 240, .10);
-      --border-strong: rgba(220, 240, 240, .17);
-
       --container: 1160px;
       --radius: 16px;
       --radius-sm: 10px;
@@ -91,7 +75,7 @@
 
     ::selection {
       background: var(--accent);
-      color: #081310;
+      color: var(--on-accent);
     }
 
     .container {
@@ -100,7 +84,7 @@
     }
 
     .section {
-      padding: 112px 0;
+      padding: clamp(72px, 8vw, 112px) 0;
       position: relative;
     }
 
@@ -117,7 +101,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: var(--accent);
+      color: var(--accent-ink);
       font-family: var(--mono), var(--font);
       font-size: 11px;
       letter-spacing: 1.5px;
@@ -148,7 +132,7 @@
     }
 
     .accent {
-      color: var(--accent);
+      color: var(--accent-ink);
     }
 
     .muted {
@@ -181,16 +165,16 @@
     }
 
     .btn-primary {
-      color: #081512;
+      color: var(--on-accent);
       background: var(--accent);
-      border-color: var(--accent);
+      border-color: var(--accent-ink);
     }
 
     .btn-primary:hover {
-      background: #7ce7d5;
-      border-color: #7ce7d5;
+      background: var(--accent);
+      border-color: var(--accent-ink);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(85, 214, 194, .12);
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 12%, transparent);
     }
 
     .btn-outline {
@@ -200,8 +184,8 @@
     }
 
     .btn-outline:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--accent-ink);
+      color: var(--accent-ink);
       background: var(--accent-soft);
     }
 
@@ -230,7 +214,7 @@
     }
 
     .navbar.scrolled {
-      background: rgba(11, 16, 21, .94);
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
       backdrop-filter: blur(16px);
       border-color: var(--border);
     }
@@ -257,10 +241,10 @@
       display: grid;
       place-items: center;
       overflow: hidden;
-      border: 1px solid rgba(85, 214, 194, .24);
-      border-radius: 11px;
-      background: linear-gradient(145deg, rgba(85, 214, 194, .12), rgba(85, 214, 194, .025));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+      border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      border-radius: 50%;
+      background: var(--logo-bg);
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--overlay) 3.5%, transparent);
     }
 
     .brand-image {
@@ -268,14 +252,15 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      padding: 5px;
+      padding: 0;
+      border-radius: 50%;
     }
 
     .brand-fallback {
       width: 100%;
       height: 100%;
       place-items: center;
-      color: var(--accent);
+      color: var(--accent-ink);
       font-family: var(--mono);
       font-size: 23px;
       font-weight: 500;
@@ -295,13 +280,13 @@
     }
 
     .brand-name span {
-      color: var(--accent);
+      color: var(--accent-ink);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 34px;
+      gap: 24px;
       list-style: none;
     }
 
@@ -313,7 +298,7 @@
 
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--accent);
+      color: var(--accent-ink);
     }
 
     .nav-actions {
@@ -357,333 +342,9 @@
       transform: translateY(-3.25px) rotate(-45deg);
     }
 
-    /* =========================================
-       04. HERO
-    ========================================= */
-
-    .hero {
-      min-height: 760px;
-      padding: 170px 0 100px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      border: 1px solid rgba(85, 214, 194, .07);
-      top: 50%;
-      left: -300px;
-      transform: translateY(-50%);
-      pointer-events: none;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 450px;
-      height: 450px;
-      border-radius: 50%;
-      border: 1px solid rgba(85, 214, 194, .045);
-      top: 50%;
-      left: -225px;
-      transform: translateY(-50%);
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 60px;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-content {
-      max-width: 600px;
-    }
-
-    .hero-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid var(--border);
-      padding: 7px 13px;
-      border-radius: 5px;
-      color: var(--text-soft);
-      font-size: 11px;
-      margin-bottom: 27px;
-      background: rgba(255,255,255,.015);
-    }
-
     .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(85, 214, 194, .10);
-    }
-
-    .hero h1 {
-      font-size: clamp(39px, 5vw, 62px);
-      font-weight: 800;
-      line-height: 1.45;
-      letter-spacing: -2.8px;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 .line {
-      display: block;
-    }
-
-    .hero-description {
-      color: var(--text-soft);
-      font-size: 15px;
-      line-height: 2.2;
-      max-width: 510px;
-      margin-bottom: 33px;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-meta {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-    }
-
-    .hero-meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .hero-meta-item strong {
-      font-family: var(--mono);
-      font-size: 18px;
-      font-weight: 500;
-      color: var(--text);
-      direction: ltr;
-    }
-
-    .hero-meta-item span {
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
-    .hero-meta-divider {
-      width: 1px;
-      height: 32px;
-      background: var(--border);
-    }
-
-    /* Architecture illustration */
-
-    .hero-visual {
-      position: relative;
-      min-height: 460px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .architecture {
-      position: relative;
-      width: 100%;
-      max-width: 490px;
-      min-height: 410px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background:
-        linear-gradient(rgba(85,214,194,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(85,214,194,.035) 1px, transparent 1px);
-      background-size: 34px 34px;
-      overflow: hidden;
-    }
-
-    .architecture::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at center, rgba(85,214,194,.07), transparent 68%);
-      pointer-events: none;
-    }
-
-    .architecture-top {
-      height: 43px;
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      background: rgba(11,16,21,.6);
-    }
-
-    .architecture-top span {
-      color: var(--text-muted);
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 1px;
-      direction: ltr;
-    }
-
-    .window-dots {
-      display: flex;
-      gap: 5px;
-    }
-
-    .window-dots i {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #42515a;
-    }
-
-    .window-dots i:first-child {
-      background: var(--accent);
-    }
-
-    .architecture-content {
-      position: relative;
-      height: 365px;
-      padding: 25px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .architecture-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .arch-core {
-      width: 112px;
-      height: 112px;
-      border: 1px solid rgba(85,214,194,.45);
-      background: rgba(13,31,32,.9);
-      border-radius: 18px;
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      box-shadow: 0 0 50px rgba(85,214,194,.09);
-    }
-
-    .arch-core svg {
-      width: 39px;
-      height: 39px;
-    }
-
-    .arch-core strong {
-      font-family: var(--mono);
-      color: var(--accent);
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
-
-    .arch-node {
-      position: absolute;
-      z-index: 3;
-      min-width: 100px;
-      padding: 10px 12px;
-      background: #111c23;
-      border: 1px solid var(--border-strong);
-      border-radius: 7px;
-      text-align: center;
-      box-shadow: 0 8px 25px rgba(0,0,0,.2);
-    }
-
-    .arch-node span {
-      display: block;
-      font-family: var(--mono);
-      font-size: 9px;
-      color: var(--accent);
-      direction: ltr;
-    }
-
-    .arch-node small {
-      display: block;
-      color: var(--text-muted);
-      font-size: 9px;
-      margin-top: 3px;
-    }
-
-    .node-one {
-      top: 38px;
-      right: 30px;
-    }
-
-    .node-two {
-      top: 38px;
-      left: 30px;
-    }
-
-    .node-three {
-      bottom: 35px;
-      right: 30px;
-    }
-
-    .node-four {
-      bottom: 35px;
-      left: 30px;
-    }
-
-    .arch-caption {
-      position: absolute;
-      bottom: 14px;
-      left: 16px;
-      color: var(--text-muted);
-      font-family: var(--mono);
-      font-size: 9px;
-      direction: ltr;
-    }
-
-    .floating-tag {
-      position: absolute;
-      background: #17232a;
-      border: 1px solid var(--border);
-      padding: 9px 13px;
-      border-radius: 7px;
-      font-size: 10px;
-      color: var(--text-soft);
-      box-shadow: 0 10px 30px rgba(0,0,0,.25);
-    }
-
-    .floating-tag b {
-      color: var(--accent);
-      font-family: var(--mono);
-      margin-left: 5px;
-      direction: ltr;
-    }
-
-    .tag-top {
-      top: 35px;
-      left: -20px;
-    }
-
-    .tag-bottom {
-      bottom: 35px;
-      right: -20px;
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent-ink);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent); flex-shrink: 0;
     }
 
     /* =========================================
@@ -693,7 +354,7 @@
     .trust-strip {
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      background: rgba(255,255,255,.012);
+      background: color-mix(in srgb, var(--overlay) 1.2%, transparent);
     }
 
     .trust-inner {
@@ -721,14 +382,14 @@
     .trust-item {
       font-family: var(--mono);
       font-size: 12px;
-      color: #87959d;
+      color: var(--text-muted);
       direction: ltr;
       letter-spacing: -.4px;
       transition: color var(--transition);
     }
 
     .trust-item:hover {
-      color: var(--accent);
+      color: var(--accent-ink);
     }
 
     /* =========================================
@@ -759,8 +420,8 @@
       position: relative;
       overflow: hidden;
       background:
-        linear-gradient(rgba(85,214,194,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(85,214,194,.035) 1px, transparent 1px);
+        linear-gradient(color-mix(in srgb, var(--accent) 3.5%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--accent) 3.5%, transparent) 1px, transparent 1px);
       background-size: 28px 28px;
     }
 
@@ -768,7 +429,7 @@
     .about-mark::after {
       content: "";
       position: absolute;
-      border: 1px solid rgba(85,214,194,.12);
+      border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
       border-radius: 50%;
     }
 
@@ -842,7 +503,7 @@
     .founder-section {
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 18% 52%, rgba(85,214,194,.055), transparent 38%),
+        radial-gradient(ellipse at 18% 52%, color-mix(in srgb, var(--accent) 5.5%, transparent), transparent 38%),
         var(--bg);
     }
 
@@ -863,9 +524,9 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       background:
-        linear-gradient(rgba(85,214,194,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(85,214,194,.035) 1px, transparent 1px),
-        linear-gradient(145deg, rgba(18,27,35,.95), rgba(11,16,21,.96));
+        linear-gradient(color-mix(in srgb, var(--accent) 3.5%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--accent) 3.5%, transparent) 1px, transparent 1px),
+        linear-gradient(145deg, color-mix(in srgb, var(--surface) 95%, transparent), color-mix(in srgb, var(--bg) 96%, transparent));
       background-size: 30px 30px, 30px 30px, auto;
       isolation: isolate;
     }
@@ -875,7 +536,7 @@
       content: "";
       position: absolute;
       z-index: -1;
-      border: 1px solid rgba(85,214,194,.15);
+      border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
       border-radius: 50%;
       aspect-ratio: 1;
     }
@@ -886,7 +547,7 @@
 
     .founder-visual::after {
       width: 54%;
-      border-color: rgba(85,214,194,.1);
+      border-color: color-mix(in srgb, var(--accent) 10%, transparent);
     }
 
     .founder-monogram {
@@ -897,8 +558,8 @@
       line-height: 1;
       letter-spacing: -14px;
       padding-inline-end: 14px;
-      -webkit-text-stroke: 1px rgba(85,214,194,.78);
-      text-shadow: 0 0 55px rgba(85,214,194,.1);
+      -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 78%, transparent);
+      text-shadow: 0 0 55px color-mix(in srgb, var(--accent) 10%, transparent);
       user-select: none;
     }
 
@@ -913,7 +574,7 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       color: var(--text-soft);
-      background: rgba(11,16,21,.75);
+      background: color-mix(in srgb, var(--bg) 75%, transparent);
       font-family: var(--mono);
       font-size: 9px;
       direction: ltr;
@@ -926,7 +587,7 @@
       height: 6px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(85,214,194,.08);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 8%, transparent);
     }
 
     .founder-visual-index {
@@ -949,7 +610,7 @@
       align-items: center;
       gap: 9px;
       margin-bottom: 17px;
-      color: var(--accent);
+      color: var(--accent-ink);
       font-family: var(--mono);
       font-size: 10px;
       letter-spacing: .7px;
@@ -981,8 +642,8 @@
       padding: 7px 10px;
       border: 1px solid var(--border);
       border-radius: 5px;
-      color: #b7c5ca;
-      background: rgba(255,255,255,.018);
+      color: var(--text-soft);
+      background: color-mix(in srgb, var(--overlay) 1.8%, transparent);
       font-family: var(--mono);
       font-size: 9px;
       direction: ltr;
@@ -990,8 +651,8 @@
     }
 
     .founder-focus span:hover {
-      color: var(--accent);
-      border-color: rgba(85,214,194,.32);
+      color: var(--accent-ink);
+      border-color: color-mix(in srgb, var(--accent) 32%, transparent);
       background: var(--accent-soft);
     }
 
@@ -1025,7 +686,7 @@
       min-height: 310px;
       padding: 28px;
       border: 1px solid var(--border);
-      background: rgba(255,255,255,.012);
+      background: color-mix(in srgb, var(--overlay) 1.2%, transparent);
       border-radius: 10px;
       position: relative;
       overflow: hidden;
@@ -1033,14 +694,14 @@
     }
 
     .service-card:hover {
-      border-color: rgba(85,214,194,.38);
-      background: rgba(85,214,194,.025);
+      border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+      background: color-mix(in srgb, var(--accent) 2.5%, transparent);
       transform: translateY(-4px);
     }
 
     .service-card.featured {
-      background: rgba(85,214,194,.045);
-      border-color: rgba(85,214,194,.25);
+      background: color-mix(in srgb, var(--accent) 4.5%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 25%, transparent);
     }
 
     .service-top {
@@ -1065,7 +726,7 @@
       justify-content: center;
       border: 1px solid var(--border-strong);
       border-radius: 9px;
-      color: var(--accent);
+      color: var(--accent-ink);
     }
 
     .service-icon svg {
@@ -1095,7 +756,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: var(--accent);
+      color: var(--accent-ink);
       font-size: 11px;
       margin-top: 22px;
       opacity: .85;
@@ -1134,7 +795,7 @@
 
     .process-number {
       font-family: var(--mono);
-      color: var(--accent);
+      color: var(--accent-ink);
       font-size: 12px;
       direction: ltr;
       display: block;
@@ -1221,10 +882,10 @@
 
     .tech-item {
       padding: 9px 13px;
-      background: rgba(255,255,255,.025);
+      background: color-mix(in srgb, var(--overlay) 2.5%, transparent);
       border: 1px solid var(--border);
       border-radius: 6px;
-      color: #c5d0d4;
+      color: var(--text-soft);
       font-family: var(--mono);
       font-size: 11px;
       direction: ltr;
@@ -1232,8 +893,8 @@
     }
 
     .tech-item:hover {
-      color: var(--accent);
-      border-color: rgba(85,214,194,.35);
+      color: var(--accent-ink);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
       background: var(--accent-soft);
     }
 
@@ -1268,7 +929,7 @@
     }
 
     .project-card:hover {
-      border-color: rgba(85,214,194,.35);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
       transform: translateY(-3px);
     }
 
@@ -1276,7 +937,7 @@
       height: 270px;
       position: relative;
       overflow: hidden;
-      background: #111c23;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -1285,21 +946,21 @@
 
     .project-preview.dark-preview {
       background:
-        linear-gradient(rgba(85,214,194,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(85,214,194,.04) 1px, transparent 1px),
-        #10191f;
+        linear-gradient(color-mix(in srgb, var(--accent) 4%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--accent) 4%, transparent) 1px, transparent 1px),
+        var(--bg-soft);
       background-size: 25px 25px;
     }
 
     .dashboard-mockup {
       width: 82%;
       height: 76%;
-      border: 1px solid rgba(255,255,255,.14);
+      border: 1px solid color-mix(in srgb, var(--overlay) 14%, transparent);
       border-radius: 8px;
-      background: #121e26;
+      background: var(--surface);
       padding: 13px;
       transform: perspective(900px) rotateY(-7deg) rotateX(3deg);
-      box-shadow: 0 25px 55px rgba(0,0,0,.35);
+      box-shadow: 0 25px 55px color-mix(in srgb, var(--shadow) 35%, transparent);
     }
 
     .mockup-header {
@@ -1321,7 +982,7 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #30434a;
+      background: var(--border);
     }
 
     .mockup-body {
@@ -1333,7 +994,7 @@
     }
 
     .mockup-sidebar {
-      background: rgba(255,255,255,.035);
+      background: color-mix(in srgb, var(--overlay) 3.5%, transparent);
       border-radius: 4px;
     }
 
@@ -1351,8 +1012,8 @@
 
     .mockup-stats span,
     .mockup-chart {
-      border: 1px solid rgba(255,255,255,.07);
-      background: rgba(85,214,194,.04);
+      border: 1px solid color-mix(in srgb, var(--overlay) 7%, transparent);
+      background: color-mix(in srgb, var(--accent) 4%, transparent);
       border-radius: 4px;
     }
 
@@ -1370,14 +1031,14 @@
 
     .ai-preview {
       background:
-        radial-gradient(circle at 50% 50%, rgba(85,214,194,.12), transparent 42%),
-        #10191f;
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 42%),
+        var(--bg-soft);
     }
 
     .ai-orbit {
       width: 170px;
       height: 170px;
-      border: 1px solid rgba(85,214,194,.35);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       border-radius: 50%;
       position: relative;
       display: flex;
@@ -1390,7 +1051,7 @@
     .ai-orbit::after {
       content: "";
       position: absolute;
-      border: 1px solid rgba(85,214,194,.18);
+      border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
       border-radius: 50%;
     }
 
@@ -1408,12 +1069,12 @@
       width: 65px;
       height: 65px;
       border-radius: 17px;
-      background: rgba(85,214,194,.12);
-      border: 1px solid rgba(85,214,194,.5);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent);
+      color: var(--accent-ink);
       font-family: var(--mono);
       font-size: 17px;
       direction: ltr;
@@ -1425,7 +1086,7 @@
     }
 
     .project-type {
-      color: var(--accent);
+      color: var(--accent-ink);
       font-family: var(--mono);
       font-size: 9px;
       letter-spacing: 1px;
@@ -1556,7 +1217,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent);
+      color: var(--accent-ink);
       font-size: 17px;
       transition: transform var(--transition), background var(--transition);
     }
@@ -1613,8 +1274,8 @@
       padding: 28px;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: linear-gradient(145deg, rgba(255,255,255,.025), rgba(255,255,255,.008));
-      box-shadow: 0 18px 50px rgba(0,0,0,.12);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--overlay) 2.5%, transparent), color-mix(in srgb, var(--overlay) 0.8%, transparent));
+      box-shadow: 0 18px 50px color-mix(in srgb, var(--shadow) 12%, transparent);
     }
 
     .contact-panel-heading {
@@ -1631,7 +1292,7 @@
     }
 
     .contact-panel-heading span {
-      color: var(--accent);
+      color: var(--accent-ink);
       font-family: var(--mono);
       font-size: 9px;
       letter-spacing: 1px;
@@ -1656,13 +1317,13 @@
       gap: 15px;
       border: 1px solid var(--border);
       border-radius: 9px;
-      background: rgba(11, 16, 21, .42);
+      background: color-mix(in srgb, var(--bg) 42%, transparent);
       transition: border-color var(--transition), background var(--transition), transform var(--transition);
     }
 
     a.contact-card:hover {
-      border-color: rgba(85,214,194,.4);
-      background: rgba(85,214,194,.045);
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+      background: color-mix(in srgb, var(--accent) 4.5%, transparent);
       transform: translateY(-3px);
     }
 
@@ -1672,10 +1333,10 @@
       flex: 0 0 32px;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(85,214,194,.2);
+      border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
       border-radius: 8px;
-      color: var(--accent);
-      background: rgba(85,214,194,.055);
+      color: var(--accent-ink);
+      background: color-mix(in srgb, var(--accent) 5.5%, transparent);
     }
 
     .contact-card-top svg {
@@ -1718,14 +1379,14 @@
 
     .inline-contact-link {
       display: inline-block;
-      color: var(--accent);
+      color: var(--accent-ink);
       direction: ltr;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
       transition: color var(--transition);
     }
 
     .inline-contact-link:hover {
-      color: #8cebdc;
+      color: var(--accent-ink);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
@@ -1747,7 +1408,7 @@
       flex: 0 0 6px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(85,214,194,.08);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 8%, transparent);
     }
 
     /* =========================================
@@ -1760,7 +1421,7 @@
 
     .footer-top {
       display: grid;
-      grid-template-columns: 1.5fr .7fr .7fr;
+      grid-template-columns: 1.2fr .65fr 1fr;
       gap: 70px;
       padding-bottom: 55px;
     }
@@ -1794,7 +1455,7 @@
     }
 
     .footer-links a:hover {
-      color: var(--accent);
+      color: var(--accent-ink);
     }
 
     .footer-bottom {
@@ -1809,7 +1470,7 @@
     }
 
     .footer-bottom .mono {
-      color: var(--accent);
+      color: var(--accent-ink);
       font-size: 10px;
     }
 
@@ -1830,7 +1491,7 @@
       background: var(--surface-light);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
-      color: var(--accent);
+      color: var(--accent-ink);
       opacity: 0;
       visibility: hidden;
       transform: translateY(10px);
@@ -1847,7 +1508,7 @@
        16. REVEAL ANIMATIONS
     ========================================= */
 
-    .reveal {
+    .reveal.pending {
       opacity: 0;
       transform: translateY(22px);
       transition: opacity 700ms ease, transform 700ms ease;
@@ -1906,7 +1567,7 @@
       }
     }
 
-    @media (max-width: 850px) {
+    @media (max-width: 1100px) {
       .section {
         padding: 85px 0;
       }
@@ -1916,7 +1577,7 @@
         top: 82px;
         right: 0;
         left: 0;
-        background: rgba(11,16,21,.98);
+        background: color-mix(in srgb, var(--bg) 98%, transparent);
         backdrop-filter: blur(18px);
         border-bottom: 1px solid var(--border);
         display: flex;
@@ -2286,10 +1947,10 @@
         scroll-behavior: auto !important;
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
+        transition: none !important;
       }
 
-      .reveal {
+      .reveal.pending {
         opacity: 1;
         transform: none;
       }
@@ -2301,8 +1962,8 @@
     ========================================= */
 
     :root {
-      color-scheme: dark;
-      --focus-ring: 0 0 0 3px rgba(85,214,194,.22);
+
+
     }
 
     html,
@@ -2367,10 +2028,10 @@
       }
     }
 
-    @media (max-width: 850px) {
+    @media (max-width: 1100px) {
       .founder-layout {
         grid-template-columns: 1fr;
-        gap: 34px;
+        gap: 24px;
       }
 
       .founder-visual {
@@ -2475,17 +2136,74 @@
       }
     }
 
+
+    /* Readable type, quiet surfaces and keyboard access. */
+    .navbar { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(16px); }
+    .nav-inner { gap: 20px; }
+    .brand-image[hidden] { display: none; }
+    [dir="ltr"], .mono { unicode-bidi: isolate; }
+    .hero h1 { letter-spacing: -1.5px; }
+    .section-title { letter-spacing: -.7px; }
+    .founder-content > p, .contact-info > p, .faq-answer p { font-size: 14px; }
+    .faq-question { font-size: 14px; }
+    .footer-links { font-size: 12px; color: var(--text-soft); }
+    .footer-links a { font-size: 12px; display: inline-block; padding-block: 4px; overflow-wrap: anywhere; max-width: 100%; }
+    .footer-links a[dir="ltr"] { font-family: var(--mono); font-size: 11px; }
+    .contact-grid { align-items: center; }
+    .contact-panel { border-radius: 20px; }
+    .contact-card { border-radius: 12px; }
+    .contact-card-copy small { font-size: 12px; }
+    .contact-panel-note { font-size: 12px; }
+    .founder-visual { transition: border-color var(--transition); }
+    .founder-visual:hover { border-color: var(--accent-ink); }
+    .skip-link { position: fixed; top: 12px; inset-inline-start: 16px; z-index: 1100; padding: 10px 18px; background: var(--accent); color: var(--bg); border-radius: 8px; transform: translateY(-160%); }
+    .skip-link:focus { transform: none; }
+    @media (min-width: 1101px) and (max-width: 1100px) {
+      .nav-links { gap: 16px; }
+      .nav-actions > .btn { display: none; }
+    }
+    @media (max-width: 1100px) {
+      .nav-links { max-height: calc(100dvh - 82px); overflow-y: auto; }
+    }
+    @media (max-width: 600px) {
+      .footer-column:last-child { grid-column: 1 / -1; }
+      .nav-links { max-height: calc(100dvh - 72px); }
+      .contact-card-copy strong[dir="ltr"] { font-size: 11px; }
+    }
+
   </style>
+  <link rel="stylesheet" href="./assets/editorial.css">
+  <link rel="stylesheet" href="./assets/preferences.css">
+  <script src="./assets/preferences.js"></script>
 </head>
 
 <body>
+  <div id="splash-screen" role="dialog" aria-modal="true" aria-label="معرفی تنسور استودیو" hidden>
+    <div class="splash-grid" aria-hidden="true"></div>
+    <!-- Optional local source: add a source element inside this video. -->
+    <video class="splash-video" muted playsinline preload="none" aria-hidden="true" hidden></video>
+    <div class="splash-content">
+      <svg class="splash-symbol" viewBox="0 0 240 180" fill="none" aria-hidden="true">
+  <g stroke="currentColor" stroke-width="1"><path d="M120 15 205 60 205 125 120 170 35 125 35 60Z M35 60 120 105 205 60 M120 105V170 M120 15V80L35 125 M120 80 205 125"/>
+  <ellipse cx="120" cy="92" rx="110" ry="34" class="tensor-signal"/></g>
+  <g fill="currentColor" class="tensor-signal"><circle cx="120" cy="15" r="4"/><circle cx="205" cy="60" r="4"/><circle cx="35" cy="125" r="4"/><circle cx="120" cy="105" r="7"/></g>
+</svg>
+      <div class="splash-title" dir="ltr" aria-label="Tensor Studio"><span hidden>Tensor Studio</span><div style="display:contents" aria-hidden="true"><span style="--i:0">T</span><span style="--i:1">e</span><span style="--i:2">n</span><span style="--i:3">s</span><span style="--i:4">o</span><span style="--i:5">r</span><span style="--i:6">&#32;</span><span style="--i:7">S</span><span style="--i:8">t</span><span style="--i:9">u</span><span style="--i:10">d</span><span style="--i:11">i</span><span style="--i:12">o</span></div></div>
+      <p class="splash-caption">از ایده، تا یک سیستم زنده.</p>
+      <div class="splash-progress" aria-hidden="true"></div>
+      <button class="splash-skip" id="splash-skip" type="button"><bdi dir="ltr">Skip</bdi> / ورود به سایت ←</button>
+    </div>
+  </div>
+  <script src="./assets/experience.js"></script>
+
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
 
   <!-- =========================================
        NAVIGATION
   ========================================== -->
 
   <header class="navbar" id="navbar">
-    <div class="container nav-inner">
+    <nav class="container nav-inner" aria-label="ناوبری اصلی">
 
       <a href="#home" class="brand" aria-label="Tensor Studio">
         <span class="brand-mark" aria-hidden="true">
@@ -2504,149 +2222,95 @@
         <li><a href="#process">فرآیند همکاری</a></li>
         <li><a href="#projects">پروژه‌ها</a></li>
         <li><a href="#contact">ارتباط با ما</a></li>
+        <li class="mobile-preferences" data-preferences><button type="button" class="preference-button" data-theme-toggle aria-label="حالت تاریک" aria-pressed="true" hidden>☾</button>
+          <button type="button" class="preference-button" data-language-toggle dir="ltr" aria-label="Switch to English" hidden><span data-language="fa">FA</span> / <span data-language="en">EN</span></button></li>
       </ul>
 
       <div class="nav-actions">
+        <div class="preferences" data-preferences><button type="button" class="preference-button" data-theme-toggle aria-label="حالت تاریک" aria-pressed="true" hidden>☾</button>
+          <button type="button" class="preference-button" data-language-toggle dir="ltr" aria-label="Switch to English" hidden><span data-language="fa">FA</span> / <span data-language="en">EN</span></button></div>
         <a href="#contact" class="btn btn-primary">
           شروع همکاری
           <span class="btn-arrow">←</span>
         </a>
 
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-controls="navLinks" aria-label="باز کردن منو" aria-expanded="false">
           <span></span>
           <span></span>
         </button>
       </div>
 
-    </div>
+    </nav>
   </header>
 
 
-  <main>
+  <main id="main" tabindex="-1">
 
     <!-- =========================================
          HERO
     ========================================== -->
 
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-
-        <div class="hero-content reveal">
-
-          <!-- <div class="hero-label">
-            <span class="status-dot"></span>
-            مهندسی نرم‌افزار در کنار هوش مصنوعی
-          </div> -->
-
-          <h1>
-            <span class="line">ایده‌های بزرگ،</span>
-            <span class="line">با مهندسی <span class="accent">هوشمند.</span></span>
-          </h1>
-
-          <p class="hero-description">
-            ما در Tensor Studio ایده‌ها را به محصولات دیجیتال قابل اتکا تبدیل می‌کنیم؛
-            از طراحی معماری نرم‌افزار و توسعه پلتفرم‌های اختصاصی
-            تا ساخت راهکارهای هوشمند مبتنی بر هوش مصنوعی.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">
-              پروژه‌ات را شروع کنیم
-              <span class="btn-arrow">←</span>
-            </a>
-
-            <a href="#services" class="btn btn-outline">
-              آشنایی با خدمات
-            </a>
-          </div>
-
-          <div class="hero-meta">
-            <div class="hero-meta-item">
-              <strong>01 — 04</strong>
-              <span>از ایده تا محصول</span>
-            </div>
-
-            <div class="hero-meta-divider"></div>
-
-            <div class="hero-meta-item">
-              <strong>AI + SW</strong>
-              <span>مهندسی و هوش مصنوعی</span>
-            </div>
-
-            <div class="hero-meta-divider"></div>
-
-            <div class="hero-meta-item">
-              <strong>BUILD / SCALE</strong>
-              <span>ساخت و توسعه</span>
-            </div>
-          </div>
-
+    <section class="editorial-hero" id="home" aria-labelledby="hero-title">
+      <div class="editorial-board">
+        <div class="studio-meta">
+          <span><i class="status-dot" aria-hidden="true"></i>استودیو مهندسی نرم‌افزار و هوش مصنوعی</span>
+          <div class="studio-jumps"><a href="#services">حوزه‌های تخصصی ↙</a><a href="#contact">شروع گفتگو ↙</a></div>
+          <span>مشهد <time class="studio-clock" id="studio-clock" aria-label="ساعت محلی مشهد">—:—</time></span>
         </div>
-
-
-        <div class="hero-visual reveal reveal-delay-2">
-
-          <div class="floating-tag tag-top">
-            <b>01</b>
-            SYSTEM DESIGN
-          </div>
-
-          <div class="architecture">
-
-            <div class="architecture-top">
-              <span>ENGINEERING / OVERVIEW</span>
-              <div class="window-dots">
-                <i></i><i></i><i></i>
-              </div>
-            </div>
-
-            <div class="architecture-content">
-
-              <canvas class="architecture-canvas" id="networkCanvas"></canvas>
-
-              <div class="arch-node node-one">
-                <span>BACKEND</span>
-                <small>زیرساخت و منطق</small>
-              </div>
-
-              <div class="arch-node node-two">
-                <span>AI ENGINE</span>
-                <small>هوش و تحلیل</small>
-              </div>
-
-              <div class="arch-node node-three">
-                <span>FRONTEND</span>
-                <small>تجربه کاربری</small>
-              </div>
-
-              <div class="arch-node node-four">
-                <span>DATA LAYER</span>
-                <small>داده و پردازش</small>
-              </div>
-
-              <div class="arch-core">
-                <svg viewBox="0 0 48 48" fill="none">
-                  <path d="M7 12H41" stroke="#55D6C2" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M24 12V39" stroke="#55D6C2" stroke-width="2.5" stroke-linecap="round"/>
-                  <circle cx="7" cy="12" r="3" fill="#55D6C2"/>
-                  <circle cx="41" cy="12" r="3" fill="#55D6C2"/>
-                  <circle cx="24" cy="39" r="3" fill="#55D6C2"/>
-                </svg>
-                <strong>TENSOR</strong>
-              </div>
-
-              <div class="arch-caption">MODULAR ARCHITECTURE / V1.0</div>
-
-            </div>
-          </div>
-
-          <div class="floating-tag tag-bottom">
-            <b>∞</b>
-            SCALABLE SYSTEMS
-          </div>
-
+        <div class="editorial-heading">
+          <h1 id="hero-title">ایده، با منطق.<span>آینده، با مهندسی.</span></h1>
+          <p>در <bdi dir="ltr">Tensor Studio</bdi>، ایده‌های پیچیده را به سیستم‌های روشن و قابل اتکا تبدیل می‌کنیم؛ از معماری نرم‌افزار تا هوش مصنوعی.</p>
         </div>
-
+        <div class="technical-stage">
+          <figure class="tensor-figure" id="tensor-figure" data-mode="architecture">
+            <svg class="tensor-object" viewBox="0 0 480 400" fill="none" role="img" aria-labelledby="tensor-title tensor-desc">
+  <title id="tensor-title">ساختار فضایی تنسور</title><desc id="tensor-desc">لایه‌های متصل داده، منطق و هوش مصنوعی در یک معماری هندسی</desc>
+  <defs>
+    <linearGradient id="tensor-face" x1="100" y1="70" x2="360" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="var(--accent-ink)"/><stop offset="1" stop-color="var(--accent-ink)"/></linearGradient>
+    <radialGradient id="tensor-halo"><stop stop-color="var(--accent-ink)" stop-opacity=".22"/><stop offset="1" stop-color="var(--accent-ink)" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="240" cy="215" rx="225" ry="175" fill="url(#tensor-halo)"/>
+  <ellipse cx="240" cy="349" rx="115" ry="8" fill="var(--accent)" opacity=".07"/>
+  <g class="tensor-orbit" stroke="var(--accent-ink)" stroke-width=".7"><ellipse cx="240" cy="200" rx="208" ry="67" transform="rotate(-28 240 200)"/><rect x="49" y="260" width="6" height="6" fill="var(--accent-ink)"/></g>
+  <g class="tensor-body" stroke="var(--accent-ink)" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M240 48 377 126 377 279 240 357 103 279 103 126Z" fill="url(#tensor-face)" fill-opacity=".23"/>
+    <path d="M103 126 240 205 377 126 240 48Z" fill="var(--accent)" fill-opacity=".65"/>
+    <path d="M240 205 377 126 377 279 240 357Z" fill="var(--accent)" fill-opacity=".23"/>
+    <path d="M240 48V201L103 279 M240 201 377 279 M103 126 240 205 377 126 M240 205V357"/>
+    <g opacity=".4"><path d="M149 100 286 179V331 M194 74 331 152V305 M149 305V152L286 74 M194 331V179L331 100 M103 177 240 256 377 177 M103 228 240 307 377 228"/></g>
+    <path d="M240 126 308 165 308 241 240 280 172 241 172 165Z" fill="var(--surface)" fill-opacity=".9"/>
+    <path d="M172 165 240 204 308 165 M240 204V280" stroke="var(--accent)"/>
+    <path d="M211 178 269 178 M240 178V226" stroke="var(--text)" stroke-width="4"/>
+    <g fill="var(--bg)"><rect x="99" y="122" width="8" height="8"/><rect x="373" y="122" width="8" height="8"/><rect x="236" y="44" width="8" height="8"/><rect x="236" y="353" width="8" height="8"/></g>
+    <g class="tensor-signal" fill="var(--accent)" stroke="var(--accent-ink)"><circle cx="240" cy="205" r="7"/><circle cx="149" cy="152" r="4"/><circle cx="331" cy="152" r="4"/><circle cx="240" cy="307" r="4"/></g>
+  </g>
+</svg>
+            <figcaption id="tensor-caption" aria-live="polite" style="font-size:11px;margin-bottom:12px">معماری ماژولار · از داده تا تجربه کاربری</figcaption>
+            <button type="button" class="tensor-mode" id="tensor-mode" aria-pressed="false" aria-describedby="tensor-caption">نمایش جریان هوشمند ↔</button>
+          </figure>
+          <div class="spec-callout spec-right"><small>01 / SYSTEM ARCHITECTURE</small><strong>ساختاری برای رشد</strong><p>بک‌اند مقیاس‌پذیر، رابط‌های روشن، توسعه پایدار.</p><svg viewBox="0 0 160 65" fill="none" aria-hidden="true"><path d="M1 1H70L110 52H154" stroke="currentColor"/><rect x="150" y="48" width="8" height="8" fill="currentColor"/></svg></div>
+          <div class="spec-callout spec-left"><small>02 / APPLIED INTELLIGENCE</small><strong>از داده به تصمیم</strong><p>هوش مصنوعی کاربردی، در قلب محصول.</p><svg viewBox="0 0 160 65" fill="none" aria-hidden="true"><path d="M1 1H70L110 52H154" stroke="currentColor"/><rect x="150" y="48" width="8" height="8" fill="currentColor"/></svg></div>
+        </div>
+        <div class="editorial-bottom">
+          <aside class="studio-note" aria-label="یادداشت بنیان‌گذار">
+            <h2>یک نگاه مهندسی، از ایده تا اجرا.</h2>
+            <p>من سروش هستم؛ بنیان‌گذار و مدیرعامل <bdi dir="ltr">Tensor Studio / TensorHub</bdi>. تمرکزم معماری سیستم، توسعه فول‌استک و ساخت محصولات هوشمند است.</p>
+            <a href="./founder.html">بیشتر درباره بنیان‌گذار ↙</a>
+            <div class="contact-pills">
+              <a href="https://t.me/tensor_hub" target="_blank" rel="noopener noreferrer" dir="ltr">@tensor_hub</a>
+              <a href="mailto:soroosh1381amir@gmail.com" dir="ltr">soroosh1381amir@gmail.com</a>
+              <span>خراسان رضوی - مشهد</span><span>شنبه تا پنجشنبه</span>
+            </div>
+          </aside>
+          <div class="editorial-index" dir="ltr">TENSOR / ENGINEERING NOTES<br>01 — 04<span dir="auto">پیچیدگی در سیستم؛ سادگی در تجربه.</span></div>
+          <nav class="engineering-threads" aria-label="مسیرهای مهندسی">
+            <h2>مسیرهای اصلی کار ما</h2>
+            <ol><li><a href="#services"><span>01</span>بک‌اند و معماری سیستم</a></li>
+              <li><a href="#services"><span>02</span>توسعه وب و موبایل</a></li>
+              <li><a href="#services"><span>03</span>هوش مصنوعی و یادگیری ماشین</a></li>
+              <li><a href="#process"><span>04</span>زیرساخت، استقرار و رشد</a></li></ol>
+          </nav>
+        </div>
       </div>
     </section>
 
@@ -2684,13 +2348,13 @@
           <div class="about-mark">
 
             <svg viewBox="0 0 100 100" fill="none">
-              <path d="M15 24H85" stroke="#55D6C2" stroke-width="4" stroke-linecap="round"/>
-              <path d="M50 24V82" stroke="#55D6C2" stroke-width="4" stroke-linecap="round"/>
-              <path d="M25 39L50 24L75 39" stroke="#55D6C2" stroke-width="2" opacity=".5"/>
-              <circle cx="15" cy="24" r="5" fill="#55D6C2"/>
-              <circle cx="85" cy="24" r="5" fill="#55D6C2"/>
-              <circle cx="50" cy="82" r="5" fill="#55D6C2"/>
-              <circle cx="50" cy="24" r="6" fill="#0B1015" stroke="#55D6C2" stroke-width="2"/>
+              <path d="M15 24H85" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M50 24V82" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M25 39L50 24L75 39" stroke="var(--accent)" stroke-width="2" opacity=".5"/>
+              <circle cx="15" cy="24" r="5" fill="var(--accent)"/>
+              <circle cx="85" cy="24" r="5" fill="var(--accent)"/>
+              <circle cx="50" cy="82" r="5" fill="var(--accent)"/>
+              <circle cx="50" cy="24" r="6" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
             </svg>
 
             <span class="about-index">TENSOR / 001</span>
@@ -2773,16 +2437,15 @@
 
         <!-- Founder Information -->
         <div class="founder-content reveal reveal-delay-1">
+          <span class="founder-role" dir="ltr">SOROUSH · FOUNDER &amp; CEO</span>
 
           <h2 class="section-title">
-            پشت هر سیستم خوب،
-            <span class="accent">یک نگاه مهندسی</span>
-            دقیق قرار دارد.
+            سروش؛ از <span class="accent">ایده تا معماری</span> محصول
           </h2>
 
           <p>
             سروش، بنیان‌گذار و مدیرعامل Tensor Studio و TensorHub است.
-            او به‌عنوان مهندس Backend و Full-Stack بر طراحی معماری سیستم،
+            او به‌عنوان مهندس <bdi dir="ltr">Backend</bdi> و <bdi dir="ltr">Full-Stack</bdi> بر طراحی معماری سیستم،
             توسعه نرم‌افزارهای وب و موبایل و ساخت راهکارهای مبتنی بر هوش مصنوعی
             و یادگیری ماشین تمرکز دارد. هدف او ساخت محصولاتی است که در کنار
             تجربه کاربری مناسب، از نظر فنی قابل اتکا و توسعه‌پذیر باشند.
@@ -3116,7 +2779,7 @@
         <div class="tech-groups reveal reveal-delay-1">
 
           <div class="tech-group">
-            <div class="tech-group-title">Backend</div>
+            <div class="tech-group-title" dir="ltr">Backend</div>
             <div class="tech-list">
               <span class="tech-item">Python</span>
               <span class="tech-item">Django</span>
@@ -3127,7 +2790,7 @@
           </div>
 
           <div class="tech-group">
-            <div class="tech-group-title">Frontend</div>
+            <div class="tech-group-title" dir="ltr">Frontend</div>
             <div class="tech-list">
               <span class="tech-item">React</span>
               <span class="tech-item">JavaScript</span>
@@ -3137,7 +2800,7 @@
           </div>
 
           <div class="tech-group">
-            <div class="tech-group-title">AI & Data</div>
+            <div class="tech-group-title" dir="ltr">AI & Data</div>
             <div class="tech-list">
               <span class="tech-item">PyTorch</span>
               <span class="tech-item">TensorFlow</span>
@@ -3148,7 +2811,7 @@
           </div>
 
           <div class="tech-group">
-            <div class="tech-group-title">Infrastructure</div>
+            <div class="tech-group-title" dir="ltr">Infrastructure</div>
             <div class="tech-list">
               <span class="tech-item">Docker</span>
               <span class="tech-item">PostgreSQL</span>
@@ -3219,9 +2882,9 @@
                     <div class="mockup-chart">
                       <svg viewBox="0 0 300 100" preserveAspectRatio="none">
                         <path d="M0 80 C30 75 35 45 65 55 S105 75 130 40 S180 60 205 28 S260 35 300 10"
-                          stroke="#55D6C2" stroke-width="2" fill="none"/>
+                          stroke="var(--accent)" stroke-width="2" fill="none"/>
                         <path d="M0 80 C30 75 35 45 65 55 S105 75 130 40 S180 60 205 28 S260 35 300 10 L300 100 L0 100Z"
-                          fill="rgba(85,214,194,.08)"/>
+                          fill="color-mix(in srgb, var(--accent) 8%, transparent)"/>
                       </svg>
                     </div>
 
@@ -3500,27 +3163,6 @@
               </span>
             </a>
 
-            <a
-              class="contact-card"
-              href="https://www.instagram.com/tensor_.studio/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="مشاهده صفحه اینستاگرام Tensor Studio"
-            >
-              <span class="contact-card-top" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <rect x="3" y="3" width="18" height="18" rx="5"/>
-                  <circle cx="12" cy="12" r="4"/>
-                  <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>
-                </svg>
-              </span>
-
-              <span class="contact-card-copy">
-                <small>اینستاگرام</small>
-                <strong dir="ltr">@tensor_.studio</strong>
-              </span>
-            </a>
-
             <div class="contact-card">
               <span class="contact-card-top" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -3605,8 +3247,10 @@
 
           <ul class="footer-links">
             <li><a href="#contact">شروع گفتگو</a></li>
-            <li><a href="mailto:soroosh1381amir@gmail.com">ارسال ایمیل</a></li>
-            <li><a href="https://t.me/tensor_hub" target="_blank" rel="noopener noreferrer">تلگرام</a></li>
+            <li><a href="mailto:soroosh1381amir@gmail.com" dir="ltr">soroosh1381amir@gmail.com</a></li>
+            <li><a href="https://t.me/tensor_hub" target="_blank" rel="noopener noreferrer" dir="ltr">@tensor_hub</a></li>
+            <li>زمان پاسخ‌گویی: شنبه تا پنجشنبه</li>
+            <li>خراسان رضوی - مشهد</li>
             <li><a href="#faq">سوالات متداول</a></li>
           </ul>
 
@@ -3677,6 +3321,19 @@
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && navLinks.classList.contains("open")) {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+
+    navbar.addEventListener("focusout", () => {
+      requestAnimationFrame(() => {
+        if (!navbar.contains(document.activeElement)) closeMenu();
+      });
+    });
+
     navItems.forEach(link => {
       link.addEventListener("click", closeMenu);
     });
@@ -3692,7 +3349,7 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 850) {
+      if (window.innerWidth > 1100) {
         closeMenu();
       }
     });
@@ -3708,6 +3365,7 @@
       const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
+            entry.target.classList.remove("pending");
             entry.target.classList.add("visible");
             observer.unobserve(entry.target);
           }
@@ -3718,6 +3376,7 @@
       });
 
       revealElements.forEach(element => {
+        element.classList.add("pending");
         revealObserver.observe(element);
       });
     } else {
@@ -3737,6 +3396,8 @@
       const answer = item.querySelector(".faq-answer");
       const button = item.querySelector(".faq-question");
 
+      answer.inert = !open;
+      answer.setAttribute("aria-hidden", String(!open));
       if (open) {
         answer.style.maxHeight = answer.scrollHeight + "px";
         item.classList.add("open");
@@ -3748,7 +3409,10 @@
       }
     }
 
-    faqItems.forEach(item => {
+    faqItems.forEach((item, index) => {
+      const answer = item.querySelector(".faq-answer");
+      answer.id = `faq-answer-${index}`;
+      item.querySelector(".faq-question").setAttribute("aria-controls", answer.id);
       const button = item.querySelector(".faq-question");
       const isOpen = item.classList.contains("open");
 
@@ -3784,7 +3448,7 @@
     backToTop.addEventListener("click", () => {
       window.scrollTo({
         top: 0,
-        behavior: "smooth"
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
       });
     });
 
@@ -3795,133 +3459,6 @@
 
     document.getElementById("currentYear").textContent =
       new Date().getFullYear();
-
-
-    /* =========================================
-       08. HERO NETWORK CANVAS
-    ========================================= */
-
-    const canvas = document.getElementById("networkCanvas");
-    const ctx = canvas.getContext("2d");
-
-    let particles = [];
-    let animationFrame = null;
-    let canvasWidth = 0;
-    let canvasHeight = 0;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      canvasWidth = rect.width;
-      canvasHeight = rect.height;
-
-      canvas.width = canvasWidth * dpr;
-      canvas.height = canvasHeight * dpr;
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      createParticles();
-      drawNetwork();
-    }
-
-    function createParticles() {
-      particles = [];
-
-      const count = Math.max(
-        20,
-        Math.min(42, Math.floor(canvasWidth / 12))
-      );
-
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * canvasWidth,
-          y: Math.random() * canvasHeight,
-          vx: (Math.random() - 0.5) * 0.23,
-          vy: (Math.random() - 0.5) * 0.23,
-          radius: Math.random() * 1.5 + 0.6
-        });
-      }
-    }
-
-    function drawNetwork() {
-      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-
-      particles.forEach((particle, index) => {
-
-        if (!reducedMotion) {
-          particle.x += particle.vx;
-          particle.y += particle.vy;
-
-          if (particle.x < 0 || particle.x > canvasWidth) {
-            particle.vx *= -1;
-          }
-
-          if (particle.y < 0 || particle.y > canvasHeight) {
-            particle.vy *= -1;
-          }
-        }
-
-        ctx.beginPath();
-        ctx.arc(
-          particle.x,
-          particle.y,
-          particle.radius,
-          0,
-          Math.PI * 2
-        );
-
-        ctx.fillStyle = "rgba(85,214,194,.55)";
-        ctx.fill();
-
-        for (let j = index + 1; j < particles.length; j++) {
-          const other = particles[j];
-
-          const dx = particle.x - other.x;
-          const dy = particle.y - other.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < 115) {
-            const opacity = (1 - distance / 115) * 0.16;
-
-            ctx.beginPath();
-            ctx.moveTo(particle.x, particle.y);
-            ctx.lineTo(other.x, other.y);
-            ctx.strokeStyle = `rgba(85,214,194,${opacity})`;
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
-          }
-        }
-      });
-
-      if (!reducedMotion) {
-        animationFrame = requestAnimationFrame(drawNetwork);
-      }
-    }
-
-    if ("IntersectionObserver" in window) {
-      const canvasObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && !reducedMotion) {
-            if (!animationFrame) {
-              drawNetwork();
-            }
-          } else {
-            cancelAnimationFrame(animationFrame);
-            animationFrame = null;
-          }
-        });
-      });
-
-      canvasObserver.observe(canvas);
-    }
-
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
 
 
     /* =========================================

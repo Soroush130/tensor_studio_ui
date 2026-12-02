@@ -1,0 +1,31 @@
+/* Founder layout uses the shared theme and preference controls. */
+.founder-page { min-width: 0; }
+.navbar, .navbar.scrolled { background: var(--nav-bg); border-color: var(--border); }
+.brand-mark { border-radius: 50%; background: var(--logo-bg); }
+.brand-image { padding: 0; border-radius: 50%; }
+[dir="ltr"], .mono, .experience-meta, .experience-company { unicode-bidi: isolate; }
+.hero-grid > *, .experience-top > *, .project-footer > *, .contact-link > *, .footer-top > * { min-width: 0; }
+.experience-meta { flex-shrink: 1; }
+.country-tag { white-space: normal; }
+.contact-link strong { overflow-wrap: anywhere; }
+.contact-link strong[dir="ltr"] { text-align: left; }
+[dir="ltr"] .country-tag { direction: ltr; }
+[dir="ltr"] .experience-company { text-align: left; }
+[lang="en"] .hero-title { letter-spacing: -1.5px; }
+[lang="en"] .hero-meta-item span { max-width: 150px; }
+.hero-kicker { max-width: 100%; flex-wrap: wrap; }
+@media (max-width: 1100px) {
+  .nav-links { max-height: calc(100dvh - 82px); overflow-y: auto; }
+}
+@media (max-width: 600px) {
+  .nav-links { max-height: calc(100dvh - 72px); }
+  .experience-meta { align-items: flex-start; }
+  [lang="en"] .hero-title { font-size: clamp(34px, 9vw, 48px); }
+  .hero-meta-item { flex: 1; min-width: 0; }
+  .hero-meta-divider { flex-shrink: 0; }
+}
+
+@media (max-width: 600px) {
+  .portrait-orbit { width: min(260px, 75%); }
+  .portrait-caption { right: auto; inset-inline-start: 0; max-width: 100%; }
+}
